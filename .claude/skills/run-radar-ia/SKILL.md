@@ -101,15 +101,15 @@ EOF
 `check` imprime JSON com overflow horizontal, fontes carregadas, número de
 seções, imagens quebradas, a janela da edição lida do cabeçalho e os erros
 de console e de página. O esperado é `"overflow": false`,
-`"fontes": ["Plus Jakarta Sans Variable"]`, `"secoes": 13` e `"erros": []`.
+`"fontes": ["Plus Jakarta Sans Variable"]`, `"secoes": 14` e `"erros": []`.
 
 | comando | o que faz |
 |---|---|
 | `open [url]` | abre a URL (padrão `$RADAR_URL` ou `http://localhost:4173/`) e espera as fontes |
 | `viewport W H` | cria uma página nova no tamanho dado; rode `open` de novo depois |
 | `nav <rótulo>` | clica no item do menu da edição (`Insight`, `Resumo`, `Sinais`, …, `Arquivo`) |
-| `section <id>` | rola até `#id` (`insight`, `resumo`, `movimentos`, `ausencias`, `recorrentes`, `concorrencia`, `benchmarks`, `aceleradores`, `experts`, `analise`, `hype`, `oportunidades`, `edicoes`) |
-| `mode executiva\|completa` | troca o modo de leitura e mostra quantas seções ficaram |
+| `section <id>` | rola até `#id` (`insight`, `artigos`, `resumo`, `movimentos`, `ausencias`, `recorrentes`, `concorrencia`, `benchmarks`, `aceleradores`, `experts`, `analise`, `hype`, `oportunidades`, `edicoes`) |
+| `mode executiva\|completa` | troca o modo de leitura e mostra quantas seções ficaram (executiva: 5, completa: 14) |
 | `archive N` | clica no N-ésimo "Abrir edição" do arquivo (0 = mais recente) |
 | `back` | volta da edição arquivada para a atual |
 | `reveal` | força as seções visíveis e esconde o cabeçalho fixo (use antes de `shot-el`) |

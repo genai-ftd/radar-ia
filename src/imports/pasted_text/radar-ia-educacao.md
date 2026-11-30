@@ -595,11 +595,52 @@ Cada etapa responde algo que a anterior ainda não respondeu.
 
 Leitura executiva: Insight → Resumo → Oportunidades
 Deve contar uma história completa sozinha.
+(A chamada "Artigos do Hub" e o Arquivo também ficam visíveis nesse
+modo; ver a seção 5B.)
 
 Leitura aprofundada: Sinais → Ausências → Recorrentes → Concorrência
 → Benchmarks → Aceleradores → Experts → Análise → Hype
 
 As duas jornadas são complementares, nunca repetitivas.
+
+--------------------------------------------------
+5B. ARTIGOS DO HUB (a partir da edição #15)
+--------------------------------------------------
+
+O Radar ganhou uma segunda função: um espaço de artigos do Hub de IA,
+Produto e Experiência, como um blog sobre lançamentos e experimentos do
+próprio Hub. O Radar em si não muda; os artigos são independentes das
+edições e não fazem parte do que se arquiva.
+
+Como funciona
+- Dados e componentes ficam em `src/app/Artigos.tsx`: a lista `ARTIGOS`
+  (slug, título, categoria, autoria, data, tempo de leitura, capa), a
+  chamada `ChamadaArtigos` e a página `ArtigoPagina`.
+- A página inicial traz a seção em destaque "Artigos do Hub" (id
+  `artigos`, logo depois do Insight, visível na Leitura executiva), com
+  o artigo mais novo em cartão grande e os anteriores em cartões menores.
+- Cada artigo tem endereço próprio: `/?artigo=<slug>` (query string, e
+  não hash, para não conflitar com o redirecionamento do login). O
+  botão Voltar do navegador funciona e a página tem "Copiar link".
+- As imagens ficam em `src/imports/artigos/`. GIF só entra com poster
+  (quadro parado em WebP) e o botão "Pausar animação"; com
+  `prefers-reduced-motion` ele começa pausado. Toda imagem tem texto
+  alternativo e, se explica algo, legenda.
+
+Regras
+1. Artigo novo = nova entrada em `ARTIGOS` + nova página; nunca editar
+   o texto de artigo publicado sem avisar a autoria.
+2. O texto é da pessoa que assina. Só corrija erro de digitação e
+   registre cada ajuste ao entregar. Afirmações de produto, números e
+   datas do artigo vêm da equipe do Hub (fonte interna) e devem ser
+   conferidos com ela, não com a internet.
+3. O texto corrido do artigo é uma exceção ao corpo de 12px/14px das
+   edições: leitura longa pede 16px/17px, em coluna de ~44rem.
+4. Sem o Castito fora do box de consenso (vale para os artigos também).
+5. Repositório público: antes de subir imagem, cubra telefone, e-mail e
+   qualquer dado pessoal de terceiros, e confirme com a autoria o
+   consentimento para fotos de pessoas.
+6. Conteúdo novo de artigo só vai para a `main` com o OK do responsável.
 
 --------------------------------------------------
 6. CONCORRÊNCIA DIRETA — ESCOPO CALIBRADO

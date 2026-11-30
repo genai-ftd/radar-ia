@@ -37,6 +37,7 @@ import radarIconeClaro from '../imports/radar-icone-claro.png';
 import hubLogo from '../imports/hub-logo.png';
 import hubLogoClaro from '../imports/hub-logo-claro.png';
 import castitoExperts from '../imports/castito-experts.webp';
+import { ARTIGOS, ArtigoPagina, ChamadaArtigos, slugDoArtigoNaUrl } from './Artigos';
 
 type ModoLeitura = 'executiva' | 'completa';
 
@@ -44,6 +45,7 @@ type ModoLeitura = 'executiva' | 'completa';
 // `executiva: true` = permanece visível na Leitura executiva.
 const SECOES = [
   { id: 'insight', label: 'Insight', executiva: true },
+  { id: 'artigos', label: 'Artigos', executiva: true },
   { id: 'resumo', label: 'Resumo', executiva: true },
   { id: 'movimentos', label: 'Sinais', executiva: false },
   { id: 'ausencias', label: 'Ausências', executiva: false },
@@ -3453,6 +3455,7 @@ export default function App() {
   const [currentView, setCurrentView] = useState<View>('main');
   const [modoLeitura, setModoLeitura] = useState<ModoLeitura>('completa');
   const [paginaArquivo, setPaginaArquivo] = useState(1);
+  const [artigoAberto, setArtigoAberto] = useState<string | null>(slugDoArtigoNaUrl);
   const gradeArquivoRef = useRef<HTMLDivElement>(null);
   const totalPaginasArquivo = Math.ceil(ARQUIVO.length / POR_PAGINA_ARQUIVO);
   const inicioArquivo = (paginaArquivo - 1) * POR_PAGINA_ARQUIVO;
@@ -3504,10 +3507,35 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Artigos do Hub: cada um tem endereço próprio (?artigo=slug), então o link
+  // pode ser compartilhado e o botão Voltar do navegador funciona.
+  useEffect(() => {
+    const aoNavegar = () => setArtigoAberto(slugDoArtigoNaUrl());
+    window.addEventListener('popstate', aoNavegar);
+    return () => window.removeEventListener('popstate', aoNavegar);
+  }, []);
+
+  const abrirArtigo = (slug: string) => {
+    window.history.pushState(null, '', `${window.location.pathname}?artigo=${slug}`);
+    setArtigoAberto(slug);
+    window.scrollTo({ top: 0 });
+  };
+
+  const fecharArtigo = () => {
+    window.history.pushState(null, '', window.location.pathname);
+    setArtigoAberto(null);
+    setTimeout(() => document.getElementById('artigos')?.scrollIntoView({ block: 'start' }), 80);
+  };
+
   const goToEdicao = (view: View) => {
     setCurrentView(view);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const artigoDaUrl = ARTIGOS.find(a => a.slug === artigoAberto);
+  if (artigoDaUrl) {
+    return <ArtigoPagina artigo={artigoDaUrl} onBack={fecharArtigo} />;
+  }
 
   if (currentView === 'edicao-novembro-2026') {
     return (
@@ -3902,6 +3930,9 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* ── ARTIGOS DO HUB ── */}
+      <ChamadaArtigos onAbrir={abrirArtigo} />
 
       {/* ── RESUMO EXECUTIVO ── */}
       <section id="resumo" className="py-16 md:py-20 px-6 bg-white">
