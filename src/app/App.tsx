@@ -3827,7 +3827,7 @@ export default function App() {
                 variants={{ oculto: { opacity: 0, y: 16 }, visivel: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } } }}
                 className="text-base md:text-[17px] text-white/80 leading-[1.7]"
               >
-                Em 10 de novembro, o MEC homologou as diretrizes do CNE para a IA na educação, e a resolução saiu no Diário Oficial dois dias depois: a pré-correção de redação por IA só vale como apoio à correção do professor, as crianças da educação infantil não usam IA nem com mediação, e dados de alunos não podem treinar modelos de terceiros. A varredura das outras frentes trouxe três modelos novos em dez dias, uma proposta inglesa de certificar produtos de IA para escolas e, nos EUA, três das quatro maiores redes públicas avaliando trocar a Busca do Google porque não conseguem desligar as respostas de IA. E uma revisão de Stanford encontrou resultados mais promissores nas ferramentas que apoiam o professor do que nas que falam com o aluno. <strong className="font-semibold text-white">A IA entra na escola pelo professor, e a escola quer decidir cada recurso que chega ao aluno</strong>.
+                Em 10 de novembro, o MEC homologou as diretrizes do CNE para a IA na educação: a pré-correção de redação por IA só vale como apoio à correção do professor, e as crianças da educação infantil não usam IA, nem com mediação. Nos EUA, três das quatro maiores redes públicas avaliam trocar a Busca do Google porque não conseguem desligar as respostas de IA. <strong className="font-semibold text-white">A IA entra na escola pelo professor, e a escola quer decidir cada recurso que chega ao aluno</strong>.
               </motion.p>
             </motion.div>
           </div>
@@ -3880,7 +3880,7 @@ export default function App() {
                 valor: 'executiva' as ModoLeitura,
                 icone: <Target className="w-4 h-4" />,
                 titulo: 'Leitura executiva',
-                tempo: '3 min · 3 seções',
+                tempo: '3 min · 5 seções',
                 desc: 'A mudança da quinzena e o que fazer com ela.',
               },
               {
@@ -3943,13 +3943,13 @@ export default function App() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-azul-50 rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 mb-4">
               <FileText className="w-4 h-4 text-azul-600" />
-              <span className="text-sm text-azul-600 font-medium">Resumo executivo</span>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-azul-600">Resumo executivo</span>
             </div>
 
             <h2 className="text-3xl md:text-4xl text-navy-900 font-bold mb-4 tracking-tight text-balance">
-              O que mudou e <span className="text-azul-600">o que decidir</span>
+              O que mudou e o que decidir
             </h2>
             <p className="text-gray-600 mb-10 text-base max-w-3xl text-pretty">
               Sete pontos para a liderança, cada um com a decisão que exige.
@@ -4007,7 +4007,7 @@ export default function App() {
                   decisao: "Levantar com Finanças qual parte da nossa receita acompanha o ciclo do PNLD e as compras de governo."
                 },
 ].map((item, i) => (
-                <div key={i} className="bg-white p-6 rounded-xl border-l-4 border-rosa-600 shadow-sm hover:shadow-md transition-shadow">
+                <div key={i} className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
                   <div className="flex items-center gap-2 mb-2 flex-wrap">
                     <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide ${item.tagCor}`}>{item.tag}</span>
                   </div>
@@ -4038,12 +4038,12 @@ export default function App() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 mb-4">
               <Zap className="w-4 h-4 text-azul-600" />
-              <span className="text-sm text-azul-600 font-medium">Sinais da quinzena</span>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-azul-600">Sinais da quinzena</span>
             </div>
             <h2 className="text-3xl md:text-4xl text-navy-900 font-bold mb-4 tracking-tight text-balance">
-              Uma manchete, <span className="text-azul-600">cinco outros movimentos</span>
+              Uma manchete, cinco outros movimentos
             </h2>
             <p className="text-gray-600 mb-10 text-base max-w-3xl text-pretty">
               O primeiro sinal é a manchete da quinzena, a regra brasileira. Os outros cinco saíram de uma varredura independente de produto, concorrência, tecnologia, regulação, pedagogia e mercado, e nem todos se ligam à manchete. Os fatos centrais são de 7 a 25 de novembro; o contexto anterior vem datado no cartão.
@@ -4210,12 +4210,12 @@ export default function App() {
             transition={{ duration: 0.6 }}
             className="bg-white rounded-2xl border border-gray-200 p-6 md:p-10"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 mb-4">
               <AlertCircle className="w-4 h-4 text-gray-600" />
-              <span className="text-sm text-gray-600 font-medium">Sinais de ausência</span>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-gray-600">Sinais de ausência</span>
             </div>
             <h2 className="text-2xl md:text-3xl text-navy-900 font-bold mb-3 tracking-tight text-balance">
-              O espaço que <span className="text-azul-600">ninguém ocupou</span>
+              O espaço que ninguém ocupou
             </h2>
             <p className="text-gray-600 mb-8 max-w-3xl">
               O que era razoável esperar nesta janela e não aconteceu. Continua disponível para quem chegar primeiro.
@@ -4285,12 +4285,12 @@ export default function App() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-azul-50 rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 mb-4">
               <TrendingUp className="w-4 h-4 text-azul-600" />
-              <span className="text-sm text-azul-600 font-medium">Temas recorrentes</span>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-azul-600">Temas recorrentes</span>
             </div>
             <h2 className="text-3xl md:text-4xl text-navy-900 font-bold mb-4 tracking-tight text-balance">
-              Estrutural, emergente ou <span className="text-azul-600">pontual?</span>
+              Estrutural, emergente ou pontual?
             </h2>
             <p className="text-gray-600 mb-8 text-base max-w-3xl text-pretty">
               Tema que volta a cada ciclo entra no roadmap; tema que apareceu uma vez fica em observação. Nesta edição, a regra brasileira saiu, e os cinco temas acompanhados passam a estruturais.
@@ -4389,7 +4389,7 @@ export default function App() {
               <span className="text-sm text-azul-600 font-medium">Concorrência</span>
             </div>
             <h2 className="text-3xl md:text-4xl text-navy-900 font-bold mb-4 tracking-tight text-balance">
-              Quem está do lado <span className="text-azul-600">certo da evidência</span>
+              Quem está do lado certo da evidência
             </h2>
             <p className="text-gray-600 mb-8 text-base max-w-3xl text-pretty">
               Concorrência direta é quem disputa a mesma escola, rede e orçamento. Não localizamos, entre os players acompanhados, lançamento de IA na janela nem anúncio de adequação à resolução. A busca não alcança centrais de ajuda nem demonstrações fechadas, então a ausência vale só para o que é público. A análise parte do que cada um já tem diante da regra que entrou em vigor: a IA com o professor no fluxo está admitida; a IA que conversa com o aluno até o 5º ano, não.
@@ -4618,12 +4618,12 @@ export default function App() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-azul-50 rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 mb-4">
               <Globe className="w-4 h-4 text-azul-600" />
-              <span className="text-sm text-azul-600 font-medium">Benchmarks de inovação</span>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-azul-600">Benchmarks de inovação</span>
             </div>
             <h2 className="text-3xl md:text-4xl text-navy-900 font-bold mb-4 tracking-tight text-balance">
-              Casos de fora, <span className="text-azul-600">em detalhe</span>
+              Casos de fora, em detalhe
             </h2>
             <p className="text-gray-600 mb-10 text-base max-w-3xl text-pretty">
               Cada caso por problema, implantação, escala e aprendizado, com o que dá e o que não dá para replicar aqui.
@@ -4711,7 +4711,7 @@ export default function App() {
                     </span>
                   </div>
 
-                  <div className="bg-gray-50 rounded-xl p-4 mb-5 border-l-4 border-gray-300">
+                  <div className="bg-gray-50 rounded-xl p-4 mb-5 border border-gray-200">
                     <p className="text-xs font-semibold text-gray-700 mb-1">Problema que tentaram resolver</p>
                     <p className="text-sm md:text-xs text-gray-600 leading-relaxed">{b.problema}</p>
                   </div>
@@ -4748,7 +4748,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="bg-azul-50 rounded-xl p-4 border-l-4 border-azul-600">
+                  <div className="bg-azul-50 rounded-xl p-4 border border-azul-100">
                     <p className="text-xs font-semibold text-azul-700 mb-1">Implicação para o nosso contexto</p>
                     <p className="text-sm md:text-xs text-gray-700 leading-relaxed">{b.application}</p>
                   </div>
@@ -4768,13 +4768,13 @@ export default function App() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 mb-4">
               <Zap className="w-4 h-4 text-azul-600" />
-              <span className="text-sm text-azul-600 font-medium">Aceleradores de IA</span>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-azul-600">Aceleradores de IA</span>
             </div>
 
             <h2 className="text-3xl md:text-4xl text-navy-900 font-bold mb-4 tracking-tight text-balance">
-              Capacidades que <span className="text-azul-600">encurtam o caminho</span>
+              Capacidades que encurtam o caminho
             </h2>
             <p className="text-gray-600 mb-8 text-base max-w-3xl text-pretty">
               O que já existe, em que estágio está e quanto custa adotar, com limites, dependências e o que muda para Produto e Engenharia. Nesta edição, entram modelos novos, padrões que o mercado já pratica e um rubric pronto. O que a empresa precisa construir fica em Oportunidades.
@@ -4929,13 +4929,13 @@ export default function App() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-azul-50 rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 mb-4">
               <BookOpen className="w-4 h-4 text-azul-600" />
-              <span className="text-sm text-azul-600 font-medium">O que os experts estão escrevendo</span>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-azul-600">O que os experts estão escrevendo</span>
             </div>
 
             <h2 className="text-3xl md:text-4xl text-navy-900 font-bold mb-4 tracking-tight text-balance">
-              Validação e <span className="text-azul-600">contraponto</span>
+              Validação e contraponto
             </h2>
             <p className="text-gray-600 mb-8 text-base max-w-3xl text-pretty">
               O que pesquisadores e educadores concluíram na quinzena, começando pelo ponto em que concordam.
@@ -5066,12 +5066,12 @@ export default function App() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 mb-4">
               <Target className="w-4 h-4 text-azul-600" />
-              <span className="text-sm text-azul-600 font-medium">Análise estratégica</span>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-azul-600">Análise estratégica</span>
             </div>
             <h2 className="text-3xl md:text-4xl text-navy-900 font-bold mb-4 tracking-tight text-balance">
-              Diferenciação ou <span className="text-azul-600">commodity</span>
+              Diferenciação ou commodity
             </h2>
             <p className="text-gray-600 mb-8 text-base max-w-3xl text-pretty">
               Onde a vantagem acabou e o que ainda é difícil de copiar. Nesta edição, a regra mudou o que conta como diferencial.
@@ -5159,12 +5159,12 @@ export default function App() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-azul-50 rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 mb-4">
               <AlertCircle className="w-4 h-4 text-azul-600" />
-              <span className="text-sm text-azul-600 font-medium">Hype ou tendência real</span>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-azul-600">Hype ou tendência real</span>
             </div>
             <h2 className="text-3xl md:text-4xl text-navy-900 font-bold mb-4 tracking-tight text-balance">
-              Força e maturidade <span className="text-azul-600">do movimento</span>
+              Força e maturidade do movimento
             </h2>
             <p className="text-gray-600 mb-8 text-base max-w-3xl text-pretty">
               Quanto discurso há para a evidência disponível, e se o movimento já justifica mudar o roadmap.
@@ -5266,13 +5266,13 @@ export default function App() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 mb-4">
               <Lightbulb className="w-4 h-4 text-azul-600" />
-              <span className="text-sm text-azul-600 font-medium">Prioridades estratégicas</span>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-azul-600">Prioridades estratégicas</span>
             </div>
 
             <h2 className="text-3xl md:text-4xl text-navy-900 font-bold mb-4 tracking-tight text-balance">
-              O que isso muda no <span className="text-azul-600">nosso produto</span>
+              O que isso muda no nosso produto
             </h2>
             <p className="text-gray-600 mb-4 text-base max-w-3xl text-pretty">
               O que os sinais desta quinzena mudam, na prática, para o nosso roadmap.
@@ -5507,13 +5507,13 @@ export default function App() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-azul-50 rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 mb-4">
               <BookOpen className="w-4 h-4 text-azul-600" />
-              <span className="text-sm text-azul-600 font-medium">Arquivo</span>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-azul-600">Arquivo</span>
             </div>
 
             <h2 className="text-4xl md:text-5xl text-navy-900 font-bold mb-4">
-              Edições <span className="text-azul-600">anteriores</span>
+              Edições anteriores
             </h2>
             <p className="text-gray-600 mb-12">
               Todas as edições do Radar, da mais recente à mais antiga.

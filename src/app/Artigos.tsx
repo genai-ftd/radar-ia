@@ -4,12 +4,12 @@ import { ArrowLeft, ArrowRight, Calendar, Check, Link2, Newspaper, Pause, Play }
 import radarIcone from '../imports/radar-icone.png';
 import hubLogoClaro from '../imports/hub-logo-claro.png';
 import capaCalendario from '../imports/artigos/calendario-capa.webp';
-import topoCalendarioGif from '../imports/artigos/calendario-topo.gif';
+import topoCalendarioGif from '../imports/artigos/calendario-topo-anim.webp';
 import topoCalendarioPoster from '../imports/artigos/calendario-topo-poster.webp';
 import formacaoCalendario from '../imports/artigos/calendario-formacao.webp';
-import diaGif from '../imports/artigos/calendario-dia.gif';
+import diaGif from '../imports/artigos/calendario-dia-anim.webp';
 import diaPoster from '../imports/artigos/calendario-dia-poster.webp';
-import mesGif from '../imports/artigos/calendario-mes.gif';
+import mesGif from '../imports/artigos/calendario-mes-anim.webp';
 import mesPoster from '../imports/artigos/calendario-mes-poster.webp';
 
 // ── Artigos do Hub ──
@@ -39,7 +39,7 @@ export const ARTIGOS: Artigo[] = [
     slug: 'calendario-ftd-com-voce',
     titulo: 'Calendário do FTD com Você: personalização, dados e IA a serviço do professor',
     resumo:
-      'Em cerca de 40 dias, o Hub de IA colocou no ar uma ferramenta para o professor da rede pública organizar o ano letivo de 2027. Uma demanda urgente do marketing virou uma entrega que usa dados, conteúdo e inteligência artificial para personalizar a experiência de cada professor.',
+      'Em cerca de 40 dias, o Hub de IA colocou no ar uma ferramenta para o professor da rede pública organizar o ano letivo de 2027. Começou como demanda urgente do marketing e virou uma entrega personalizada com dados e IA.',
     categoria: 'Lançamento',
     autor: 'Gabriela Gonçalves Pimenta',
     area: 'Content Designer, Hub de IA, Produto e Experiência',
@@ -97,15 +97,15 @@ export function ChamadaArtigos({ onAbrir }: { onAbrir: (slug: string) => void })
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-azul-50 rounded-full mb-6">
+          <div className="inline-flex items-center gap-2 mb-4">
             <Newspaper className="w-4 h-4 text-azul-600" aria-hidden="true" />
-            <span className="text-sm text-azul-600 font-medium">Artigos do Hub</span>
+            <span className="text-xs font-bold uppercase tracking-[0.14em] text-azul-600">Artigos do Hub</span>
           </div>
           <h2 id="artigos-titulo" className="text-3xl md:text-4xl text-navy-900 font-bold mb-4 tracking-tight text-balance">
-            O que o Hub está <span className="text-azul-600">construindo</span>
+            O que o Hub está construindo
           </h2>
           <p className="text-gray-600 mb-10 text-base max-w-3xl text-pretty">
-            Lançamentos e experimentos do Hub de IA, Produto e Experiência, contados por quem fez. Os artigos são independentes das edições do Radar.
+            Lançamentos e experimentos do Hub de IA, Produto e Experiência, contados por quem fez.
           </p>
 
           <article className="bg-gradient-to-br from-azul-600 to-navy-900 rounded-3xl text-white overflow-hidden grid md:grid-cols-[1fr_1.05fr] items-center">

@@ -622,8 +622,10 @@ Como funciona
 - Cada artigo tem endereço próprio: `/?artigo=<slug>` (query string, e
   não hash, para não conflitar com o redirecionamento do login). O
   botão Voltar do navegador funciona e a página tem "Copiar link".
-- As imagens ficam em `src/imports/artigos/`. GIF só entra com poster
-  (quadro parado em WebP) e o botão "Pausar animação"; com
+- As imagens ficam em `src/imports/artigos/`. Animação entra como WebP
+  animado em 2x da resolução original (ampliado com Lanczos e nitidez,
+  que fica mais limpo que o GIF esticado pelo navegador), sempre com
+  poster (quadro parado em WebP) e o botão "Pausar animação"; com
   `prefers-reduced-motion` ele começa pausado. Toda imagem tem texto
   alternativo e, se explica algo, legenda.
 
