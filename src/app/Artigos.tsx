@@ -392,11 +392,11 @@ export function ArtigoPagina({ artigo, onBack }: { artigo: Artigo; onBack: () =>
 
           <div className="px-6 pb-20">
             <div className="max-w-[44rem] mx-auto">
-              <p className="text-lg md:text-xl leading-[1.65] text-gray-800 mb-6 text-pretty">
+              <P>
                 Em cerca de 40 dias, o Hub de IA colocou no ar o <B>Calendário do FTD com Você</B>, uma ferramenta para o professor da
                 rede pública organizar o ano letivo de 2027. O que começou como uma demanda urgente do marketing virou uma entrega que
                 usa dados, conteúdo e inteligência artificial para personalizar a experiência de cada professor.
-              </p>
+              </P>
 
               <dl className="my-10 border-t border-gray-200">
                 {RESUMO.map(([rotulo, texto]) => (
