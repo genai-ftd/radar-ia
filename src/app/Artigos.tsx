@@ -45,7 +45,7 @@ export const ARTIGOS: Artigo[] = [
       'Em cerca de 40 dias, o Hub de IA colocou no ar uma ferramenta para o professor da rede pública organizar o ano letivo de 2027. Começou como demanda urgente do marketing e virou uma entrega personalizada com dados e IA.',
     categoria: 'Lançamento',
     autor: 'Gabriela Gonçalves Pimenta',
-    area: 'Content Designer, Hub de IA, Produto e Experiência',
+    area: 'Content Designer, Hub de IA',
     data: '30 de novembro de 2026',
     dataISO: '2026-11-30',
     capa: capaCalendario,
@@ -108,7 +108,7 @@ export function ChamadaArtigos({ onAbrir }: { onAbrir: (slug: string) => void })
             O que o Hub está construindo
           </h2>
           <p className="text-gray-600 mb-10 text-base max-w-3xl text-pretty">
-            Lançamentos e experimentos do Hub de IA, Produto e Experiência, contados por quem fez.
+            Lançamentos e experimentos do Hub de IA, contados por quem fez.
           </p>
 
           <article className="bg-gradient-to-br from-azul-600 to-navy-900 rounded-3xl text-white overflow-hidden grid md:grid-cols-[1fr_1.05fr] items-center">
@@ -546,7 +546,7 @@ export function ArtigoPagina({ artigo, onBack }: { artigo: Artigo; onBack: () =>
       <footer className="bg-navy-900 text-white">
         <div className="max-w-3xl mx-auto px-6 py-12 text-center">
           <img src={hubLogoClaro} alt="Hub de IA, Produto e Experiência" className="h-9 w-auto mx-auto mb-5 opacity-90" />
-          <p className="text-white/70 text-xs mb-6">Artigos do Hub · Hub de IA, Produto e Experiência</p>
+          <p className="text-white/70 text-xs mb-6">Artigos do Hub de IA</p>
           <button
             type="button"
             onClick={onBack}
