@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight, Calendar, Check, Link2, Newspaper, Pause, Play }
 import radarIcone from '../imports/radar-icone.png';
 import hubLogoClaro from '../imports/hub-logo-claro.png';
 import capaCalendario from '../imports/artigos/calendario-capa.webp';
-import capaCalendarioOriginal from '../imports/artigos/calendario-capa-original.webp';
+import topoCalendarioGif from '../imports/artigos/calendario-topo.gif';
+import topoCalendarioPoster from '../imports/artigos/calendario-topo-poster.webp';
 import formacaoCalendario from '../imports/artigos/calendario-formacao.webp';
 import diaGif from '../imports/artigos/calendario-dia.gif';
 import diaPoster from '../imports/artigos/calendario-dia-poster.webp';
@@ -28,8 +29,9 @@ export type Artigo = {
   dataISO: string;
   capa: string;
   capaAlt: string;
-  /** Imagem do topo da página do artigo, exatamente como foi enviada (a `capa` é só a da chamada). */
-  imagemTopo: string;
+  /** GIF do topo da página do artigo, exatamente como foi enviado (a `capa` é só a da chamada). */
+  gifTopo: string;
+  posterTopo: string;
 };
 
 export const ARTIGOS: Artigo[] = [
@@ -44,7 +46,8 @@ export const ARTIGOS: Artigo[] = [
     data: '30 de novembro de 2026',
     dataISO: '2026-11-30',
     capa: capaCalendario,
-    imagemTopo: capaCalendarioOriginal,
+    gifTopo: topoCalendarioGif,
+    posterTopo: topoCalendarioPoster,
     capaAlt:
       'Tela do Calendário do FTD com Você na visão Mês de novembro de 2026, com feriados, datas temáticas e lembretes em cores diferentes.',
   },
@@ -204,12 +207,15 @@ function ImagemAnimada({
   alt,
   largura,
   altura,
+  noTopo = false,
 }: {
   gif: string;
   poster: string;
   alt: string;
   largura: number;
   altura: number;
+  /** Imagem do topo: carrega já e fica como foi enviada, sem borda nem sombra. */
+  noTopo?: boolean;
 }) {
   const [tocando, setTocando] = useState(() => {
     try {
@@ -225,8 +231,8 @@ function ImagemAnimada({
         alt={alt}
         width={largura}
         height={altura}
-        loading="lazy"
-        className="w-full h-auto rounded-xl border border-gray-200 shadow-md bg-white"
+        loading={noTopo ? 'eager' : 'lazy'}
+        className={noTopo ? 'w-full h-auto' : 'w-full h-auto rounded-xl border border-gray-200 shadow-md bg-white'}
       />
       <button
         type="button"
@@ -328,12 +334,13 @@ export function ArtigoPagina({ artigo, onBack }: { artigo: Artigo; onBack: () =>
               <MetaDoArtigo artigo={artigo} />
             </div>
             <div className="max-w-3xl mx-auto mt-10">
-              <img
-                src={artigo.imagemTopo}
-                alt={artigo.capaAlt}
-                width={480}
-                height={272}
-                className="w-full max-w-[640px] mx-auto h-auto"
+              <ImagemAnimada
+                gif={artigo.gifTopo}
+                poster={artigo.posterTopo}
+                alt="Animação do Calendário do FTD com Você mostrando a responsividade: a visão Mês de novembro de 2026, depois as visões Dia e Semana, e por fim a versão para celular."
+                largura={480}
+                altura={272}
+                noTopo
               />
             </div>
           </section>
