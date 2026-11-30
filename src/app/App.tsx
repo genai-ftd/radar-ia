@@ -3750,7 +3750,7 @@ export default function App() {
             <div className="hidden sm:flex items-center gap-5 shrink-0">
               <div className="text-right leading-none">
                 <span className="block text-[11px] font-bold text-azul-600 uppercase tracking-[0.16em]">Edição #15</span>
-                <span className="block text-[11px] text-gray-500 mt-1.5 tabular-nums">7–25 nov 2026</span>
+                <span className="block text-[11px] text-gray-500 mt-1.5 tabular-nums">7–30 nov 2026</span>
               </div>
               <div className="w-px h-9 bg-gray-200" />
               <img src={hubLogo} alt="Hub de IA, Produto e Experiência" className="h-9 w-auto" />
@@ -4046,7 +4046,7 @@ export default function App() {
               Uma manchete, cinco outros movimentos
             </h2>
             <p className="text-gray-600 mb-10 text-base max-w-3xl text-pretty">
-              O primeiro sinal é a manchete da quinzena, a regra brasileira. Os outros cinco saíram de uma varredura independente de produto, concorrência, tecnologia, regulação, pedagogia e mercado, e nem todos se ligam à manchete. Os fatos centrais são de 7 a 25 de novembro; o contexto anterior vem datado no cartão.
+              O primeiro sinal é a manchete da quinzena, a regra brasileira. Os outros cinco saíram de uma varredura independente de produto, concorrência, tecnologia, regulação, pedagogia e mercado, e nem todos se ligam à manchete. Os fatos centrais são de 7 a 30 de novembro; o contexto anterior vem datado no cartão.
             </p>
 
             <BentoGrid tipo="denso" className="gap-6">
@@ -4224,7 +4224,7 @@ export default function App() {
               {[
                 {
                   cat: "Não localizamos posição pública de sistemas de ensino sobre a resolução",
-                  nota: "Até 25 de novembro, não localizamos, entre os sistemas de ensino e grupos editoriais acompanhados, anúncio de adequação à Resolução CNE/CP nº 1/2026 ou de mudança de produto por causa dela.",
+                  nota: "Até 30 de novembro, não localizamos, entre os sistemas de ensino e grupos editoriais acompanhados, anúncio de adequação à Resolução CNE/CP nº 1/2026 ou de mudança de produto por causa dela.",
                   leitura: "Com vedações que já valem e 12 meses para o resto, a primeira empresa a mostrar à escola o que o produto já cumpre ocupa o espaço de referência. Por enquanto, ele está vago.",
                   janela: "Custo de atraso alto"
                 },
@@ -4242,13 +4242,13 @@ export default function App() {
                 },
                 {
                   cat: "O Google não ofereceu Busca sem IA para escolas",
-                  nota: "Até 25 de novembro, não localizamos anúncio do Google de uma Busca sem respostas de IA para escolas, nem informação sobre o padrão desligado fora dos EUA.",
+                  nota: "Até 30 de novembro, não localizamos anúncio do Google de uma Busca sem respostas de IA para escolas, nem informação sobre o padrão desligado fora dos EUA.",
                   leitura: "Se o Google ceder, o interruptor por recurso se firma como padrão de mercado; se não ceder e alguma grande rede trocar de buscador, ele serve de argumento de venda contra fornecedores dominantes. Os dois caminhos favorecem quem já separa os recursos.",
                   janela: "Monitorar"
                 },
                 {
                   cat: "Não localizamos lançamento de concorrente direto nem novidade do PNLD na janela",
-                  nota: "Entre os concorrentes diretos acompanhados e nos canais do PNLD que a busca alcança, não localizamos lançamento ou mudança de produto entre 7 e 25 de novembro. A busca cobre imprensa e páginas indexadas; não alcança centrais de ajuda, demonstrações fechadas, webinars nem comunicados internos de redes.",
+                  nota: "Entre os concorrentes diretos acompanhados e nos canais do PNLD que a busca alcança, não localizamos lançamento ou mudança de produto entre 7 e 30 de novembro. A busca cobre imprensa e páginas indexadas; não alcança centrais de ajuda, demonstrações fechadas, webinars nem comunicados internos de redes.",
                   leitura: "Ausência na busca não é ausência de movimento. O lançamento que surpreende costuma aparecer primeiro em página de produto, webinar ou rede piloto, e esses canais pedem monitoramento direto a cada ciclo.",
                   janela: "Monitorar"
                 },
@@ -4499,7 +4499,7 @@ export default function App() {
                   produto: "Co-crIA, TutorIA, PraticAI e Radar Enem",
                   mercado: "Plataforma privada",
                   publicos: ["Professor", "Aluno", "Gestor"],
-                  entregue: "Para o professor: o Co-crIA, assistente integrado ao material didático e desenvolvido com a Teachy, que gera planos de aula, listas, avaliações, apresentações e materiais adaptados. Para o aluno: o TutorIA e o PraticAI, apresentados no Bernoulli Reload, em agosto; o PraticAI corrige redação e, segundo a página da empresa, estima a nota por competência. Para o gestor: o Radar Enem, que lê os microdados do exame com um chat de IA. Não houve lançamento entre 7 e 25 de novembro.",
+                  entregue: "Para o professor: o Co-crIA, assistente integrado ao material didático e desenvolvido com a Teachy, que gera planos de aula, listas, avaliações, apresentações e materiais adaptados. Para o aluno: o TutorIA e o PraticAI, apresentados no Bernoulli Reload, em agosto; o PraticAI corrige redação e, segundo a página da empresa, estima a nota por competência. Para o gestor: o Radar Enem, que lê os microdados do exame com um chat de IA. Não foram identificados lançamentos entre 7 e 30 de novembro.",
                   leitura: "O corretor de redação é o recurso mais sensível à regra nova: estimar nota para o aluno treinar é devolutiva; virar nota da escola sem o professor, não. A parceria com a Teachy mostra que o entrante já está dentro de um sistema de ensino acompanhado.",
                   fonte: "https://www.bernoulli.com.br/blog/co-cria-como-a-inteligencia-artificial-esta-transformando-o-dia-a-dia-dos-professores/",
                   fonteLabel: "Blog do Bernoulli",
@@ -4521,7 +4521,7 @@ export default function App() {
                   produto: "Assistente do professor e Teachy Studio",
                   mercado: "Plataforma privada",
                   publicos: ["Professor", "Escola"],
-                  entregue: "Para o professor: plano de aula, sequência didática, slides, listas de exercícios, provas e correção de exercícios com IA, alinhados à BNCC. Para a escola: o Teachy Studio, em que a instituição cria livros, apostilas e sequências próprias com IA, impressos e digitais. Desde a Bett Brasil 2026, a escola também pode adotar pelo Studio o material do Descomplica, com as videoaulas, como base curricular. A Teachy também é parceira do Bernoulli no Co-crIA. Não houve lançamento entre 7 e 25 de novembro.",
+                  entregue: "Para o professor: plano de aula, sequência didática, slides, listas de exercícios, provas e correção de exercícios com IA, alinhados à BNCC. Para a escola: o Teachy Studio, em que a instituição cria livros, apostilas e sequências próprias com IA, impressos e digitais. Desde a Bett Brasil 2026, a escola também pode adotar pelo Studio o material do Descomplica, com as videoaulas, como base curricular. A Teachy também é parceira do Bernoulli no Co-crIA. Não foram identificados lançamentos entre 7 e 30 de novembro.",
                   leitura: "Vem de fora dos sistemas de ensino e entra pelo material didático, onde está a receita das editoras: a empresa promete apostila própria por uma fração do custo de produção editorial, e a parceria com o Descomplica entrega uma base curricular pronta. A IA serve sobretudo a quem produz o material. O que ela ainda não mostra é o que qualquer material precisa mostrar agora: que o aluno aprende com ele.",
                   fonte: "https://educador21.com/ia-na-educacao-teachy-descomplica-escolas/",
                   fonteLabel: "Educador21",
@@ -4532,7 +4532,7 @@ export default function App() {
                   produto: "Plataforma de IA da Conexia Educação (Grupo SEB)",
                   mercado: "Plataforma privada",
                   publicos: ["Aluno", "Professor", "Família"],
-                  entregue: "Na versão gratuita, o ChatEdu, assistente para tarefas escolares e preparação para o ENEM e vestibulares, e, para o educador, geração de plano de aula e ferramentas adaptadas a perfis de aprendizagem. Na premium, tutores virtuais por disciplina e trilhas de letramento em IA para alunos, professores e famílias, seguindo a BNCC. Tem controle parental, linguagem ajustada à faixa etária e alerta de conteúdo impróprio. A plataforma ganhou um summit próprio na Bett Brasil 2026 e não teve novidade entre 7 e 25 de novembro.",
+                  entregue: "Na versão gratuita, o ChatEdu, assistente para tarefas escolares e preparação para o ENEM e vestibulares, e, para o educador, geração de plano de aula e ferramentas adaptadas a perfis de aprendizagem. Na premium, tutores virtuais por disciplina e trilhas de letramento em IA para alunos, professores e famílias, seguindo a BNCC. Tem controle parental, linguagem ajustada à faixa etária e alerta de conteúdo impróprio. A plataforma ganhou um summit próprio na Bett Brasil 2026 e não identificamos novidade entre 7 e 30 de novembro.",
                   leitura: "Põe a IA para conversar direto com o aluno, com apoio à tarefa e tutor por disciplina, e aposta na segurança para ganhar a confiança da família, a mesma objeção que a avaliação da Common Sense Media levantou contra o ChatGPT para adolescentes. Não localizamos informação pública sobre se o ChatEdu e os tutores evitam entregar a resposta, e é isso que define de que lado da evidência o produto fica. Como a Conexia atende escolas parceiras, está mais perto da concorrência direta do que de uma startup de fora.",
                   fonte: "https://www.uai.com.br/app/noticia/mundo-corporativo/2025/10/06/noticia-mundo-corporativo,370556/ai4school-conexia-apresenta-solucao-de-ia-para-educacao.shtml",
                   fonteLabel: "Portal UAI",
@@ -4668,7 +4668,7 @@ export default function App() {
                   escala: "São as alternativas que Nova York, Los Angeles e Chicago avaliam, segundo o New York Times. Nova York disse que ainda não decidiu.",
                   financiamento: "Decisão de produto das empresas.",
                   aprendizado: "Um interruptor simples entrou como argumento na disputa por três das maiores redes do país, contra o fornecedor dominante.",
-                  limitacoes: "Trocar de buscador tem custo de hábito e de formação, e não localizamos rede que tenha decidido trocar até 25 de novembro.",
+                  limitacoes: "Trocar de buscador tem custo de hábito e de formação, e não localizamos rede que tenha decidido trocar até 30 de novembro.",
                   replicavel: "Uma versão sem IA de cada função, que a escola define como padrão.",
                   naoReplicavel: "A facilidade da troca: mudar o buscador é simples; mudar de sistema de ensino no meio do ano letivo, não. Isso dá ao fornecedor de material mais tempo, mas não imunidade.",
                   application: "O controle por recurso não é detalhe: é o que faz a escola ficar ou sair."
@@ -5201,7 +5201,7 @@ export default function App() {
                 <p className="text-[11px] text-azul-700 mb-5 font-medium">Sinal real, cedo demais para conclusão firme</p>
                 <div className="space-y-5">
                   {[
-                    { titulo: "Troca de fornecedor por falta de controle", desc: "Até 25 de novembro, não localizamos rede grande que tenha decidido trocar. Se uma trocar, o argumento vale para todo o mercado." },
+                    { titulo: "Troca de fornecedor por falta de controle", desc: "Até 30 de novembro, não localizamos rede grande que tenha decidido trocar. Se uma trocar, o argumento vale para todo o mercado." },
                     { titulo: "Letramento digital antes da IA", desc: "Defendido pela Unesco e previsto na regra. Pode virar condição para liberar recursos ao aluno, mas ainda sem formato definido." },
                     { titulo: "Certificação de produto de IA para escolas", desc: "Proposta da Inglaterra em consulta até fevereiro de 2027, voluntária e com pelo menos 18 meses para sair. Não localizamos selo equivalente em vigor." },
                     { titulo: "Livros abertos ancorados em IA como expectativa", desc: "O Google oferece centenas de livros dos EUA e da Índia, com citação. Cedo para dizer se as redes brasileiras vão passar a esperar o mesmo." },
@@ -5631,7 +5631,7 @@ export default function App() {
               <img src={hubLogoClaro} alt="Hub de IA, Produto e Experiência" className="h-11 md:h-12 w-auto" />
               <div className="space-y-1 mt-2">
                 <p className="text-white/70 text-sm">Curadoria e análise: <span className="text-white font-medium">Silvana Helena</span></p>
-                <p className="text-white/60 text-xs tabular-nums">Novembro de 2026 · Edição #15 · 7–25 nov</p>
+                <p className="text-white/60 text-xs tabular-nums">Novembro de 2026 · Edição #15 · 7–30 nov</p>
               </div>
             </div>
           </motion.div>
