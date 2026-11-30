@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Calendar, Check, Link2, Newspaper, Pause, Play }
 import radarIcone from '../imports/radar-icone.png';
 import hubLogoClaro from '../imports/hub-logo-claro.png';
 import capaCalendario from '../imports/artigos/calendario-capa.webp';
+import capaCalendarioOriginal from '../imports/artigos/calendario-capa-original.webp';
 import formacaoCalendario from '../imports/artigos/calendario-formacao.webp';
 import diaGif from '../imports/artigos/calendario-dia.gif';
 import diaPoster from '../imports/artigos/calendario-dia-poster.webp';
@@ -27,6 +28,8 @@ export type Artigo = {
   dataISO: string;
   capa: string;
   capaAlt: string;
+  /** Imagem do topo da página do artigo, exatamente como foi enviada (a `capa` é só a da chamada). */
+  imagemTopo: string;
 };
 
 export const ARTIGOS: Artigo[] = [
@@ -41,6 +44,7 @@ export const ARTIGOS: Artigo[] = [
     data: '30 de novembro de 2026',
     dataISO: '2026-11-30',
     capa: capaCalendario,
+    imagemTopo: capaCalendarioOriginal,
     capaAlt:
       'Tela do Calendário do FTD com Você na visão Mês de novembro de 2026, com feriados, datas temáticas e lembretes em cores diferentes.',
   },
@@ -325,11 +329,11 @@ export function ArtigoPagina({ artigo, onBack }: { artigo: Artigo; onBack: () =>
             </div>
             <div className="max-w-3xl mx-auto mt-10">
               <img
-                src={artigo.capa}
+                src={artigo.imagemTopo}
                 alt={artigo.capaAlt}
                 width={480}
                 height={272}
-                className="w-full max-w-[640px] mx-auto h-auto drop-shadow-[0_18px_26px_rgba(1,34,112,0.22)]"
+                className="w-full max-w-[640px] mx-auto h-auto"
               />
             </div>
           </section>
