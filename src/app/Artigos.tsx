@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Calendar, Check, Clock, Link2, Newspaper, Pause, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, Check, Link2, Newspaper, Pause, Play } from 'lucide-react';
 import radarIcone from '../imports/radar-icone.png';
 import hubLogoClaro from '../imports/hub-logo-claro.png';
 import capaCalendario from '../imports/artigos/calendario-capa.webp';
@@ -25,7 +25,6 @@ export type Artigo = {
   area: string;
   data: string;
   dataISO: string;
-  leitura: string;
   capa: string;
   capaAlt: string;
 };
@@ -37,11 +36,10 @@ export const ARTIGOS: Artigo[] = [
     resumo:
       'Em cerca de 40 dias, o Hub de IA colocou no ar uma ferramenta para o professor da rede pública organizar o ano letivo de 2027. Uma demanda urgente do marketing virou uma entrega que usa dados, conteúdo e inteligência artificial para personalizar a experiência de cada professor.',
     categoria: 'Lançamento',
-    autor: 'Gabi',
-    area: 'Hub de IA, Produto e Experiência',
+    autor: 'Gabriela Gonçalves Pimenta',
+    area: 'Content Designer, Hub de IA, Produto e Experiência',
     data: '30 de novembro de 2026',
     dataISO: '2026-11-30',
-    leitura: '5 min de leitura',
     capa: capaCalendario,
     capaAlt:
       'Tela do Calendário do FTD com Você na visão Mês de novembro de 2026, com feriados, datas temáticas e lembretes em cores diferentes.',
@@ -73,10 +71,6 @@ function MetaDoArtigo({ artigo, claro = false }: { artigo: Artigo; claro?: boole
       <span className="inline-flex items-center gap-1.5">
         <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
         <time dateTime={artigo.dataISO}>{artigo.data}</time>
-      </span>
-      <span className="inline-flex items-center gap-1.5">
-        <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-        {artigo.leitura}
       </span>
     </p>
   );
@@ -357,7 +351,7 @@ export function ArtigoPagina({ artigo, onBack }: { artigo: Artigo; onBack: () =>
                   cards com dicas pedagógicas geradas por IA para cada data temática e formulários que já chegam preenchidos.
                 </Item>
                 <Item titulo="Conectado:">
-                  integração com o Google Agenda, o e-mail profissional que boa parte das redes públicas já usa.
+                  integração com o Google Agenda, já que boa parte das redes públicas usa o e-mail profissional do Google.
                 </Item>
                 <Item titulo="Feito em time:">
                   marketing, o parceiro de tecnologia BeSolution e todo o squad do Hub de IA, do produto aos testes.
@@ -494,11 +488,6 @@ export function ArtigoPagina({ artigo, onBack }: { artigo: Artigo; onBack: () =>
                 <B>personalização e inteligência artificial como apoio ao professor</B>, sempre a serviço dos materiais FTD e da escola
                 pública.
               </P>
-
-              <div className="mt-10 p-6 md:p-8 rounded-2xl bg-gradient-to-br from-azul-600 to-navy-900 text-white">
-                <p className="text-lg font-semibold leading-snug mb-1">Quer saber mais ou trocar ideias sobre a entrega?</p>
-                <p className="text-base md:text-sm text-white/85 leading-relaxed">Fale com o time do Hub de IA.</p>
-              </div>
             </div>
           </div>
         </article>

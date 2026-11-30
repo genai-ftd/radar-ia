@@ -614,7 +614,7 @@ edições e não fazem parte do que se arquiva.
 
 Como funciona
 - Dados e componentes ficam em `src/app/Artigos.tsx`: a lista `ARTIGOS`
-  (slug, título, categoria, autoria, data, tempo de leitura, capa), a
+  (slug, título, categoria, autoria, data, capa), a
   chamada `ChamadaArtigos` e a página `ArtigoPagina`.
 - A página inicial traz a seção em destaque "Artigos do Hub" (id
   `artigos`, logo depois do Insight, visível na Leitura executiva), com
@@ -638,8 +638,8 @@ Regras
    edições: leitura longa pede 16px/17px, em coluna de ~44rem.
 4. Sem o Castito fora do box de consenso (vale para os artigos também).
 5. Repositório público: antes de subir imagem, cubra telefone, e-mail e
-   qualquer dado pessoal de terceiros, e confirme com a autoria o
-   consentimento para fotos de pessoas.
+   qualquer dado pessoal de terceiros. Fotos de pessoas: o Radar é de
+   uso interno, e o responsável autorizou o uso na área de artigos.
 6. Conteúdo novo de artigo só vai para a `main` com o OK do responsável.
 
 --------------------------------------------------
