@@ -1,15 +1,18 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Calendar, Check, Link2, Newspaper, Pause, Play } from 'lucide-react';
 import radarIcone from '../imports/radar-icone.png';
 import hubLogoClaro from '../imports/hub-logo-claro.png';
 import capaCalendario from '../imports/artigos/calendario-capa.webp';
-import topoCalendarioGif from '../imports/artigos/calendario-topo-anim.webp';
+import topoMp4 from '../imports/artigos/calendario-topo.mp4';
+import topoWebm from '../imports/artigos/calendario-topo.webm';
 import topoCalendarioPoster from '../imports/artigos/calendario-topo-poster.webp';
 import formacaoCalendario from '../imports/artigos/calendario-formacao.webp';
-import diaGif from '../imports/artigos/calendario-dia-anim.webp';
+import diaMp4 from '../imports/artigos/calendario-dia.mp4';
+import diaWebm from '../imports/artigos/calendario-dia.webm';
 import diaPoster from '../imports/artigos/calendario-dia-poster.webp';
-import mesGif from '../imports/artigos/calendario-mes-anim.webp';
+import mesMp4 from '../imports/artigos/calendario-mes.mp4';
+import mesWebm from '../imports/artigos/calendario-mes.webm';
 import mesPoster from '../imports/artigos/calendario-mes-poster.webp';
 
 // ── Artigos do Hub ──
@@ -29,8 +32,8 @@ export type Artigo = {
   dataISO: string;
   capa: string;
   capaAlt: string;
-  /** GIF do topo da página do artigo, exatamente como foi enviado (a `capa` é só a da chamada). */
-  gifTopo: string;
+  /** Vídeo do topo da página do artigo (a `capa` é só a da chamada). */
+  videoTopo: { mp4: string; webm: string };
   posterTopo: string;
 };
 
@@ -46,7 +49,7 @@ export const ARTIGOS: Artigo[] = [
     data: '30 de novembro de 2026',
     dataISO: '2026-11-30',
     capa: capaCalendario,
-    gifTopo: topoCalendarioGif,
+    videoTopo: { mp4: topoMp4, webm: topoWebm },
     posterTopo: topoCalendarioPoster,
     capaAlt:
       'Tela do Calendário do FTD com Você na visão Mês de novembro de 2026, com feriados, datas temáticas e lembretes em cores diferentes.',
@@ -202,21 +205,26 @@ function Figura({ children, legenda }: { children: ReactNode; legenda: string })
 // GIF com controle: toca sozinho, a menos que a pessoa prefira menos movimento,
 // e pode ser pausado a qualquer momento. Pausado, mostra um quadro estático.
 function ImagemAnimada({
-  gif,
+  mp4,
+  webm,
   poster,
   alt,
   largura,
   altura,
   noTopo = false,
 }: {
-  gif: string;
+  mp4: string;
+  webm: string;
   poster: string;
   alt: string;
   largura: number;
   altura: number;
-  /** Imagem do topo: carrega já e fica como foi enviada, sem borda nem sombra. */
+  /** Vídeo do topo: carrega já e fica como foi gravado, sem borda nem sombra. */
   noTopo?: boolean;
 }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const caixaRef = useRef<HTMLDivElement>(null);
+  // Intenção da pessoa: começa tocando, exceto com "reduzir movimento" ativado.
   const [tocando, setTocando] = useState(() => {
     try {
       return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -224,16 +232,45 @@ function ImagemAnimada({
       return true;
     }
   });
+  const [visivel, setVisivel] = useState(false);
+
+  // Só roda enquanto está na tela: poupa bateria e dados.
+  useEffect(() => {
+    const caixa = caixaRef.current;
+    if (!caixa || typeof IntersectionObserver === 'undefined') {
+      setVisivel(true);
+      return;
+    }
+    const obs = new IntersectionObserver(([e]) => setVisivel(e.isIntersecting), { threshold: 0.25 });
+    obs.observe(caixa);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (tocando && visivel) v.play().catch(() => {});
+    else v.pause();
+  }, [tocando, visivel]);
+
   return (
-    <div className="relative mx-auto" style={{ maxWidth: 640 }}>
-      <img
-        src={tocando ? gif : poster}
-        alt={alt}
+    <div ref={caixaRef} className="relative mx-auto" style={{ maxWidth: 640 }}>
+      <video
+        ref={videoRef}
+        poster={poster}
         width={largura}
         height={altura}
-        loading={noTopo ? 'eager' : 'lazy'}
+        muted
+        loop
+        playsInline
+        preload={noTopo ? 'auto' : 'metadata'}
+        role="img"
+        aria-label={alt}
         className={noTopo ? 'w-full h-auto' : 'w-full h-auto rounded-xl border border-gray-200 shadow-md bg-white'}
-      />
+      >
+        <source src={mp4} type="video/mp4" />
+        <source src={webm} type="video/webm" />
+      </video>
       <button
         type="button"
         onClick={() => setTocando(t => !t)}
@@ -335,11 +372,12 @@ export function ArtigoPagina({ artigo, onBack }: { artigo: Artigo; onBack: () =>
             </div>
             <div className="max-w-3xl mx-auto mt-10">
               <ImagemAnimada
-                gif={artigo.gifTopo}
+                mp4={artigo.videoTopo.mp4}
+                webm={artigo.videoTopo.webm}
                 poster={artigo.posterTopo}
                 alt="Animação do Calendário do FTD com Você mostrando a responsividade: a visão Mês de novembro de 2026, depois as visões Dia e Semana, e por fim a versão para celular."
-                largura={480}
-                altura={272}
+                largura={1280}
+                altura={725}
                 noTopo
               />
             </div>
@@ -408,10 +446,11 @@ export function ArtigoPagina({ artigo, onBack }: { artigo: Artigo; onBack: () =>
 
               <Figura legenda="Visão Mês: feriados, data temática, lembrete e atividades no mesmo calendário, e a conta do Google Agenda sendo conectada, com os compromissos aparecendo também lá.">
                 <ImagemAnimada
-                  gif={mesGif}
+                  mp4={mesMp4}
+                  webm={mesWebm}
                   poster={mesPoster}
-                  largura={480}
-                  altura={298}
+                  largura={1280}
+                  altura={794}
                   alt="Animação do calendário na visão Mês de outubro de 2026, com um feriado, uma data temática, um lembrete e duas atividades. O professor conecta o Google Agenda, e os compromissos aparecem no painel do Google Agenda."
                 />
               </Figura>
@@ -437,10 +476,11 @@ export function ArtigoPagina({ artigo, onBack }: { artigo: Artigo; onBack: () =>
 
               <Figura legenda="Visão Dia: o card da data temática, com os atalhos para criar uma atividade ou um plano de aula sobre a data, e um lembrete sendo adicionado.">
                 <ImagemAnimada
-                  gif={diaGif}
+                  mp4={diaMp4}
+                  webm={diaWebm}
                   poster={diaPoster}
-                  largura={480}
-                  altura={348}
+                  largura={1280}
+                  altura={929}
                   alt="Animação da visão Dia do calendário, quinta-feira, 15 de outubro. Um card da data temática Dia do Professor traz uma dica e dois botões, criar atividade sobre a data e criar plano de aula sobre a data. O professor adiciona um lembrete, e o material do dia aparece abaixo."
                 />
               </Figura>
