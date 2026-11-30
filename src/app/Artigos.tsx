@@ -114,8 +114,7 @@ export function ChamadaArtigos({ onAbrir }: { onAbrir: (slug: string) => void })
           <article className="bg-gradient-to-br from-azul-600 to-navy-900 rounded-3xl text-white overflow-hidden grid md:grid-cols-[1fr_1.05fr] items-center">
             <div className="p-7 md:p-12 order-2 md:order-1">
               <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-amarelo-400 mb-4">
-                <span className="px-2 py-0.5 rounded-full bg-amarelo-400 text-navy-900 tracking-wide">Novo</span>
-                {destaque.categoria}
+                Novo · {destaque.categoria}
               </p>
               <h3 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight mb-4 text-balance">{destaque.titulo}</h3>
               <p className="text-base md:text-sm text-white/85 leading-relaxed mb-6 text-pretty">{destaque.resumo}</p>
@@ -195,7 +194,7 @@ const Item = ({ titulo, children }: { titulo: string; children: ReactNode }) => 
 
 function Figura({ children, legenda }: { children: ReactNode; legenda: string }) {
   return (
-    <figure className="my-10">
+    <figure className="my-12 md:my-14">
       {children}
       <figcaption className="mt-3 text-sm text-gray-600 text-center max-w-[60ch] mx-auto text-pretty">{legenda}</figcaption>
     </figure>
@@ -266,7 +265,7 @@ function ImagemAnimada({
         preload={noTopo ? 'auto' : 'metadata'}
         role="img"
         aria-label={alt}
-        className={noTopo ? 'w-full h-auto' : 'w-full h-auto rounded-xl border border-gray-200 shadow-md bg-white'}
+        className={noTopo ? 'w-full h-auto' : 'w-full h-auto rounded-lg border border-gray-200 bg-white'}
       >
         <source src={mp4} type="video/mp4" />
         <source src={webm} type="video/webm" />
@@ -282,6 +281,14 @@ function ImagemAnimada({
     </div>
   );
 }
+
+const RESUMO: [string, string][] = [
+  ['O que é', 'Um calendário com feriados e datas temáticas do estado do professor, lembretes pessoais e atalhos para criar atividades e planos de aula.'],
+  ['O diferencial', 'Cards com dicas pedagógicas geradas por IA para cada data temática e formulários que já chegam preenchidos.'],
+  ['Conectado', 'Integração com o Google Agenda, já que boa parte das redes públicas usa o e-mail profissional do Google.'],
+  ['Feito em time', 'Marketing, o parceiro de tecnologia BeSolution e todo o squad do Hub de IA, do produto aos testes.'],
+  ['Pronto para evoluir', 'A entrega já nasceu com dados de uso sendo coletados.'],
+];
 
 const QUEM_FEZ: [string, string][] = [
   ['Marketing', 'A demanda, os cartazes com QR Code para as escolas e o alinhamento com a campanha.'],
@@ -360,9 +367,9 @@ export function ArtigoPagina({ artigo, onBack }: { artigo: Artigo; onBack: () =>
 
       <main>
         <article>
-          <section className="pt-14 md:pt-20 pb-10 px-6 bg-gradient-to-br from-white via-azul-50/40 to-white">
+          <section className="pt-14 md:pt-20 pb-10 px-6 bg-white">
             <div className="max-w-3xl mx-auto">
-              <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-azul-50 text-azul-700 text-[11px] font-bold uppercase tracking-[0.14em] mb-5">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-azul-600 mb-5">
                 {artigo.categoria}
               </p>
               <h1 className="text-3xl md:text-5xl text-navy-900 font-bold leading-[1.15] tracking-tight mb-6 text-balance">
@@ -391,22 +398,14 @@ export function ArtigoPagina({ artigo, onBack }: { artigo: Artigo; onBack: () =>
                 usa dados, conteúdo e inteligência artificial para personalizar a experiência de cada professor.
               </p>
 
-              <ul className="list-disc space-y-2.5 pl-8 pr-6 py-6 mb-6 rounded-2xl bg-azul-50 border-l-4 border-azul-600 text-base md:text-[17px] leading-relaxed text-gray-700 marker:text-azul-600">
-                <Item titulo="O que é:">
-                  um calendário com feriados e datas temáticas do estado do professor, lembretes pessoais e atalhos para criar atividades
-                  e planos de aula.
-                </Item>
-                <Item titulo="O diferencial:">
-                  cards com dicas pedagógicas geradas por IA para cada data temática e formulários que já chegam preenchidos.
-                </Item>
-                <Item titulo="Conectado:">
-                  integração com o Google Agenda, já que boa parte das redes públicas usa o e-mail profissional do Google.
-                </Item>
-                <Item titulo="Feito em time:">
-                  marketing, o parceiro de tecnologia BeSolution e todo o squad do Hub de IA, do produto aos testes.
-                </Item>
-                <Item titulo="Pronto para evoluir:">a entrega já nasceu com dados de uso sendo coletados.</Item>
-              </ul>
+              <dl className="my-10 border-t border-gray-200">
+                {RESUMO.map(([rotulo, texto]) => (
+                  <div key={rotulo} className="grid gap-1 py-4 border-b border-gray-200 sm:grid-cols-[9.5rem_1fr] sm:gap-8">
+                    <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-gray-500 sm:pt-1.5">{rotulo}</dt>
+                    <dd className="text-base md:text-[17px] leading-relaxed text-gray-800 text-pretty">{texto}</dd>
+                  </div>
+                ))}
+              </dl>
 
               <H2>O ponto de partida</H2>
               <P>
@@ -491,26 +490,26 @@ export function ArtigoPagina({ artigo, onBack }: { artigo: Artigo; onBack: () =>
                 desenvolvimento e testes, com o marketing junto em cada etapa.
               </P>
 
-              <div className="my-8 overflow-x-auto rounded-2xl border border-gray-200">
+              <div className="my-10 overflow-x-auto">
                 <table className="w-full text-left text-[15px] leading-relaxed">
                   <caption className="sr-only">Quem participou da entrega e o que trouxe</caption>
-                  <thead className="bg-gray-50">
+                  <thead className="border-b border-gray-300">
                     <tr>
-                      <th scope="col" className="px-5 py-3.5 font-semibold text-navy-900 w-[34%]">
+                      <th scope="col" className="py-3 pr-6 text-xs font-semibold uppercase tracking-[0.12em] text-gray-500 w-[34%]">
                         Quem
                       </th>
-                      <th scope="col" className="px-5 py-3.5 font-semibold text-navy-900">
+                      <th scope="col" className="py-3 text-xs font-semibold uppercase tracking-[0.12em] text-gray-500">
                         O que trouxe para a entrega
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100">
+                  <tbody className="divide-y divide-gray-200">
                     {QUEM_FEZ.map(([quem, trouxe]) => (
                       <tr key={quem}>
-                        <th scope="row" className="px-5 py-4 font-medium text-gray-900 align-top">
+                        <th scope="row" className="py-4 pr-6 font-medium text-gray-900 align-top">
                           {quem}
                         </th>
-                        <td className="px-5 py-4 text-gray-700 align-top">{trouxe}</td>
+                        <td className="py-4 text-gray-700 align-top">{trouxe}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -530,7 +529,7 @@ export function ArtigoPagina({ artigo, onBack }: { artigo: Artigo; onBack: () =>
                   width={1200}
                   height={900}
                   loading="lazy"
-                  className="w-full h-auto rounded-xl border border-gray-200 shadow-md"
+                  className="w-full h-auto rounded-lg border border-gray-200"
                 />
               </Figura>
 

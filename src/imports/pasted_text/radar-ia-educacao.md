@@ -742,6 +742,17 @@ Só reaparece na seção Recorrentes, como trilha temporal.
 Não inventar fatos, números, empresas, pesquisas, datas ou fontes.
 Toda afirmação factual precisa de fonte rastreável e clicável.
 
+AUSÊNCIA DE MOVIMENTO (a partir da #15)
+Dizer o resultado da investigação, e não que nada aconteceu.
+  Não: "Sem lançamento na janela."
+  Sim: "Não foram identificados novos lançamentos nas fontes públicas
+       consultadas durante o período."
+Vale para o Radar de concorrência e para qualquer "sem novidade". O
+alcance (imprensa, páginas oficiais, centrais de ajuda quando abertas)
+continua declarado no texto da seção; demonstração fechada e área
+autenticada não entram. Fonte que não abriu é registrada como
+"não foi possível verificar", nunca como ausência de novidade.
+
 --------------------------------------------------
 8. CHECKLIST FINAL — validar antes de publicar
 --------------------------------------------------

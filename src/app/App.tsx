@@ -4400,7 +4400,7 @@ export default function App() {
                 {
                   player: "Poliedro",
                   grupo: "Cosmos · Polígono · Conviver · Sabiá",
-                  movimento: "Sem lançamento na janela. O Cosmos segue restrito ao acervo próprio, para professor e gestor",
+                  movimento: "Não foram identificados novos lançamentos nas fontes públicas consultadas durante o período. O Cosmos segue restrito ao acervo próprio, para professor e gestor",
                   estrategia: "A IA só do lado do professor é o desenho que a regra privilegia. O próximo passo é documentar a revisão do professor e o uso de dados para a adequação dos contratos",
                   exposicao: "Baixa",
                   impacto: "Médio-Alto"
@@ -4408,7 +4408,7 @@ export default function App() {
                 {
                   player: "Santillana",
                   grupo: "Moderna Core",
-                  movimento: "Sem lançamento na janela. IA de acompanhamento de desempenho, sem geração voltada ao aluno",
+                  movimento: "Não foram identificados novos lançamentos nas fontes públicas consultadas durante o período. IA de acompanhamento de desempenho, sem geração voltada ao aluno",
                   estrategia: "Não conversa com o aluno nem decide nota, então pouco muda. A atenção vai para os dados de desempenho, que a regra proíbe usar para publicidade ou exploração comercial",
                   exposicao: "Baixa",
                   impacto: "Médio-Alto"
@@ -4416,7 +4416,7 @@ export default function App() {
                 {
                   player: "Bernoulli",
                   grupo: "Co-crIA · TutorIA · PraticAI · Radar Enem",
-                  movimento: "Sem lançamento na janela. Co-crIA para o professor e TutorIA e PraticAI para o aluno",
+                  movimento: "Não foram identificados novos lançamentos nas fontes públicas consultadas durante o período. Co-crIA para o professor e TutorIA e PraticAI para o aluno",
                   estrategia: "O PraticAI, que corrige redação e estima a nota para o aluno treinar, precisa deixar claro que a nota que vale é do professor. Os recursos para o aluno vão precisar de corte por etapa",
                   exposicao: "Média",
                   impacto: "Alto"
@@ -4424,7 +4424,7 @@ export default function App() {
                 {
                   player: "Arco Educação",
                   grupo: "SAS, SAE Digital, Geekie",
-                  movimento: "Sem lançamento na janela. Plataforma adaptativa e literacia em IA no programa de competências",
+                  movimento: "Não foram identificados novos lançamentos nas fontes públicas consultadas durante o período. Plataforma adaptativa e literacia em IA no programa de competências",
                   estrategia: "A plataforma adaptativa fala com o aluno e vai precisar de corte por etapa. A literacia em IA vai na direção do letramento digital que a regra e a Unesco põem antes do uso",
                   exposicao: "Média",
                   impacto: "Alto"
@@ -4432,7 +4432,7 @@ export default function App() {
                 {
                   player: "Somos Educação",
                   grupo: "Anglo, pH, Amplia, Fibonati · Plurall",
-                  movimento: "Sem lançamento na janela. O Plu oferece ao aluno resumo, exercício e tira-dúvidas ancorados ao capítulo",
+                  movimento: "Não foram identificados novos lançamentos nas fontes públicas consultadas durante o período. O Plu oferece ao aluno resumo, exercício e tira-dúvidas ancorados ao capítulo",
                   estrategia: "Segue o mais exposto: a conversa com o aluno é o que a regra afasta até o 5º ano. Se o Plu estiver disponível nos anos iniciais, vai precisar mudar",
                   exposicao: "Alta",
                   impacto: "Alto"
@@ -4442,7 +4442,7 @@ export default function App() {
                 {
                   player: "Saber",
                   grupo: "eDocente",
-                  movimento: "Sem lançamento na janela. Correção de microtestes por câmera no celular do professor",
+                  movimento: "Não foram identificados novos lançamentos nas fontes públicas consultadas durante o período. Correção de microtestes por câmera no celular do professor",
                   estrategia: "Trabalha com o professor e não conversa com o aluno. Fica do lado da regra, desde que o professor continue revisando o que a ferramenta corrige",
                   exposicao: "Baixa",
                   impacto: "Alto"
@@ -4450,7 +4450,7 @@ export default function App() {
                 {
                   player: "Moderna",
                   grupo: "Moderna Amigos",
-                  movimento: "Sem lançamento na janela. Presença em redes municipais e estaduais",
+                  movimento: "Não foram identificados novos lançamentos nas fontes públicas consultadas durante o período. Presença em redes municipais e estaduais",
                   estrategia: "As redes vão rever contratos em 12 meses. A proximidade com as secretarias ajuda quem chegar primeiro com a documentação de conformidade",
                   exposicao: "Baixa",
                   impacto: "Médio-Alto"
@@ -4470,7 +4470,7 @@ export default function App() {
                   leitura: "Para o professor, gera material, e isso ninguém questiona. Para o aluno, resumo e tira-dúvidas são o formato que mais se presta a atalho. O acervo ancorado ao capítulo poderia servir para perguntar ao aluno em vez de responder por ele.",
                   fonte: "https://www.plurall.net/ia.html",
                   fonteLabel: "Plurall IA",
-                  historico: "Mai/26 Plurall aposta em dados que viram recomendação para o professor → Jun/26 em três meses, mais de 2 mil escolas criam PEI com o Plurall IA → #11 o Plu leva resumo e tira-dúvidas ao aluno, ancorados ao capítulo → #12 sem lançamento; o formato para o aluno fica exposto à crítica da ilusão de aprendizagem → #13 sem lançamento; conversa com o aluno é o que as redes passam a restringir → #14 sem lançamento; a conversa com o aluno é o recurso que a escola agora decide se liga → #15 sem lançamento; a conversa com o aluno é o que a regra afasta até o 5º ano"
+                  historico: "Mai/26 Plurall aposta em dados que viram recomendação para o professor → Jun/26 em três meses, mais de 2 mil escolas criam PEI com o Plurall IA → #11 o Plu leva resumo e tira-dúvidas ao aluno, ancorados ao capítulo → #12 sem lançamento identificado; o formato para o aluno fica exposto à crítica da ilusão de aprendizagem → #13 sem lançamento identificado; conversa com o aluno é o que as redes passam a restringir → #14 sem lançamento identificado; a conversa com o aluno é o recurso que a escola agora decide se liga → #15 sem lançamento identificado; a conversa com o aluno é o que a regra afasta até o 5º ano"
                 },
                 {
                   player: "Poliedro",
@@ -4481,7 +4481,7 @@ export default function App() {
                   leitura: "A IA não fala com o aluno, então quem decide é o professor. É o desenho que a norma e as big techs defendem, e ele depende da formação do professor para virar aprendizagem.",
                   fonte: "https://brasil.bettshow.com/releases-expositores-2026/poliedro-apresenta-cosmos-hub-de-inteligencia-artificial-na-bett-brasil-2026",
                   fonteLabel: "Release Bett Brasil 2026",
-                  historico: "#10 Cosmos restrito ao acervo autoral → #11 Cosmos no P+ para professor e gestor; prêmio pela Supernova, com autoria humana no centro → #12 sem lançamento; a IA fica fora do alcance do aluno → #13 sem lançamento; já está no desenho que a regra deve consagrar → #14 sem lançamento → #15 sem lançamento; a IA só do professor é o desenho que a regra privilegia"
+                  historico: "#10 Cosmos restrito ao acervo autoral → #11 Cosmos no P+ para professor e gestor; prêmio pela Supernova, com autoria humana no centro → #12 sem lançamento identificado; a IA fica fora do alcance do aluno → #13 sem lançamento identificado; já está no desenho que a regra deve consagrar → #14 sem lançamento identificado → #15 sem lançamento identificado; a IA só do professor é o desenho que a regra privilegia"
                 },
                 {
                   player: "Santillana",
@@ -4492,7 +4492,7 @@ export default function App() {
                   leitura: "O recurso acompanha o desempenho do aluno e não responde por ele, então não cria atalho. É o tipo de recurso mais útil para medir o efeito do produto, embora chame menos atenção numa demonstração de venda; com a evidência virando argumento de compra, essa desvantagem diminui.",
                   fonte: "https://revistaeducacao.com.br/2026/05/05/moderna-core-bett/",
                   fonteLabel: "Revista Educação",
-                  historico: "Mai/26 Moderna Core junta conteúdo, IA e acompanhamento → #10 IA nos bastidores do Moderna Core → #11 leitura contínua de desempenho, sem geração para o aluno → #12 sem lançamento → #13 sem lançamento; segue fora das restrições ao uso pelo aluno → #14 sem lançamento → #15 sem lançamento"
+                  historico: "Mai/26 Moderna Core junta conteúdo, IA e acompanhamento → #10 IA nos bastidores do Moderna Core → #11 leitura contínua de desempenho, sem geração para o aluno → #12 sem lançamento identificado → #13 sem lançamento identificado; segue fora das restrições ao uso pelo aluno → #14 sem lançamento identificado → #15 sem lançamento identificado"
                 },
                 {
                   player: "Bernoulli",
@@ -4503,7 +4503,7 @@ export default function App() {
                   leitura: "O corretor de redação é o recurso mais sensível à regra nova: estimar nota para o aluno treinar é devolutiva; virar nota da escola sem o professor, não. A parceria com a Teachy mostra que o entrante já está dentro de um sistema de ensino acompanhado.",
                   fonte: "https://www.bernoulli.com.br/blog/co-cria-como-a-inteligencia-artificial-esta-transformando-o-dia-a-dia-dos-professores/",
                   fonteLabel: "Blog do Bernoulli",
-                  historico: "#10 Bernoulli Reload com portfólio segmentado por público → #11 entra no Radar pelo assistente do professor, de planejamento e diagnóstico → #12 sem lançamento → #13 o card passa a incluir o TutorIA e o PraticAI para o aluno e a parceria com a Teachy no Co-crIA → #14 sem lançamento → #15 sem lançamento; o corretor de redação para o aluno precisa deixar a nota com o professor"
+                  historico: "#10 Bernoulli Reload com portfólio segmentado por público → #11 entra no Radar pelo assistente do professor, de planejamento e diagnóstico → #12 sem lançamento identificado → #13 o card passa a incluir o TutorIA e o PraticAI para o aluno e a parceria com a Teachy no Co-crIA → #14 sem lançamento identificado → #15 sem lançamento identificado; o corretor de redação para o aluno precisa deixar a nota com o professor"
                 },
                 {
                   player: "PNLD Digital",
@@ -4525,7 +4525,7 @@ export default function App() {
                   leitura: "Vem de fora dos sistemas de ensino e entra pelo material didático, onde está a receita das editoras: a empresa promete apostila própria por uma fração do custo de produção editorial, e a parceria com o Descomplica entrega uma base curricular pronta. A IA serve sobretudo a quem produz o material. O que ela ainda não mostra é o que qualquer material precisa mostrar agora: que o aluno aprende com ele.",
                   fonte: "https://educador21.com/ia-na-educacao-teachy-descomplica-escolas/",
                   fonteLabel: "Educador21",
-                  historico: "#08 compra a Nero.AI, em acquihiring de sete dígitos → #12 entra no Radar com o assistente do professor, o Teachy Studio e o material do Descomplica → #13 aparece como parceira do Bernoulli no Co-crIA → #14 sem novidade → #15 sem novidade"
+                  historico: "#08 compra a Nero.AI, em acquihiring de sete dígitos → #12 entra no Radar com o assistente do professor, o Teachy Studio e o material do Descomplica → #13 aparece como parceira do Bernoulli no Co-crIA → #14 sem novidade identificada → #15 sem novidade identificada"
                 },
                 {
                   player: "AI4School",
@@ -4536,7 +4536,7 @@ export default function App() {
                   leitura: "Põe a IA para conversar direto com o aluno, com apoio à tarefa e tutor por disciplina, e aposta na segurança para ganhar a confiança da família, a mesma objeção que a avaliação da Common Sense Media levantou contra o ChatGPT para adolescentes. Não localizamos informação pública sobre se o ChatEdu e os tutores evitam entregar a resposta, e é isso que define de que lado da evidência o produto fica. Como a Conexia atende escolas parceiras, está mais perto da concorrência direta do que de uma startup de fora.",
                   fonte: "https://www.uai.com.br/app/noticia/mundo-corporativo/2025/10/06/noticia-mundo-corporativo,370556/ai4school-conexia-apresenta-solucao-de-ia-para-educacao.shtml",
                   fonteLabel: "Portal UAI",
-                  historico: "#12 entra no Radar com o ChatEdu, tutores por disciplina e controle parental → #13 sem novidade; a segurança, sua aposta, vira a objeção às ferramentas para o aluno → #14 sem novidade → #15 sem novidade; a conversa com o aluno passa a depender da etapa"
+                  historico: "#12 entra no Radar com o ChatEdu, tutores por disciplina e controle parental → #13 sem novidade identificada; a segurança, sua aposta, vira a objeção às ferramentas para o aluno → #14 sem novidade identificada → #15 sem novidade identificada; a conversa com o aluno passa a depender da etapa"
                 },
               ]}
             />
