@@ -339,6 +339,13 @@ OBS: alguns domínios podem estar bloqueados para acesso direto
 pelo proxy de egress. Nesses casos, usar busca web — o conteúdo
 continua acessível e citável.
 
+(a partir da #16) Fonte primária primeiro. O leitor de páginas da
+automação não usa a mesma rede do shell: um domínio liberado no
+ambiente abre com `curl` e o texto se extrai do HTML (data em
+`article:published_time` ou JSON-LD). Quando uma busca secundária
+contradisser outra, resolver no texto oficial (ex.: resolução em PDF
+do gov.br, lida com `pdftotext`), e não por uma terceira reportagem.
+
 ==================================================
 CRITÉRIOS EDITORIAIS (a partir da Ed. #10)
 ==================================================
@@ -881,6 +888,17 @@ REVISÃO CRÍTICA ANTES DE PUBLICAR
 - Fontes e datas foram verificadas?
 
 REGISTRO DE PROCESSO
+- #16 · A varredura de 1 a 15 de dezembro foi feita por busca e as
+  fontes dos fatos centrais foram lidas na origem (MEC, AP via
+  Education Week, Chalkbeat, Microsoft, OpenAI, Educador21, blog do
+  Google Workspace). A leitura achou três correções antes de publicar:
+  o "ChatGPT Edu" do GPT-6.3 não estava na página da OpenAI e saiu; uma
+  fonte dizia que a resolução veda a pré-correção, e o texto da
+  resolução (art. 40, §1º, X e §4º) confirma que a admite como apoio ao
+  professor; e o "ensaio novo" do tutor da Eedi era de 29 de outubro,
+  republicado em dezembro. Causa comum: resumo de busca tratado como
+  fonte. O número "70%" do ensino médio e a conectividade de 79,7% vêm
+  da página do MEC de 1º de dezembro, não de blog.
 - #15 · A primeira versão foi escrita a partir da tese regulatória e
   cobriu pouco produto, concorrência, tecnologia e mercado. A revisão
   complementar acrescentou modelos novos, regulação no exterior, mercado
