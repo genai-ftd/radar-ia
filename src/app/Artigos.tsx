@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Calendar, Check, Link2, Newspaper, Pause, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, Check, Link2, Pause, Play } from 'lucide-react';
 import radarIcone from '../imports/radar-icone.png';
 import hubLogoClaro from '../imports/hub-logo-claro.png';
 import capaCalendario from '../imports/artigos/calendario-capa.webp';
@@ -87,88 +87,50 @@ function MetaDoArtigo({ artigo, claro = false }: { artigo: Artigo; claro?: boole
 }
 
 export function ChamadaArtigos({ onAbrir }: { onAbrir: (slug: string) => void }) {
-  const [destaque, ...outros] = ARTIGOS;
-  if (!destaque) return null;
-  const href = `${window.location.pathname}?artigo=${destaque.slug}`;
+  if (ARTIGOS.length === 0) return null;
 
+  // Faixa discreta de "leia também": o Radar não tem artigo novo a cada ciclo.
+  // Quando sair um lançamento do Hub no ciclo, o artigo mais novo volta a ganhar destaque.
   return (
-    <section id="artigos" aria-labelledby="artigos-titulo" className="py-16 md:py-20 px-6 bg-white">
+    <section id="artigos" aria-labelledby="artigos-titulo" className="py-12 md:py-14 px-6 bg-white">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="inline-flex items-center gap-2 mb-4">
-            <Newspaper className="w-4 h-4 text-azul-600" aria-hidden="true" />
-            <span className="text-xs font-bold uppercase tracking-[0.14em] text-azul-600">Artigos do Hub</span>
-          </div>
-          <h2 id="artigos-titulo" className="text-3xl md:text-4xl text-navy-900 font-bold mb-4 tracking-tight text-balance">
-            O que o Hub está construindo
-          </h2>
-          <p className="text-gray-600 mb-10 text-base max-w-3xl text-pretty">
-            Lançamentos e experimentos do Hub de IA, contados por quem fez.
-          </p>
-
-          <article className="bg-gradient-to-br from-azul-600 to-navy-900 rounded-3xl text-white overflow-hidden grid md:grid-cols-[1fr_1.05fr] items-center">
-            <div className="p-7 md:p-12 order-2 md:order-1">
-              <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-amarelo-400 mb-4">
-                Novo · {destaque.categoria}
-              </p>
-              <h3 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight mb-4 text-balance">{destaque.titulo}</h3>
-              <p className="text-base md:text-sm text-white/85 leading-relaxed mb-6 text-pretty">{destaque.resumo}</p>
-              <div className="mb-7">
-                <MetaDoArtigo artigo={destaque} claro />
-              </div>
+        <h2 id="artigos-titulo" className="text-xs font-bold uppercase tracking-[0.14em] text-gray-500 mb-4">
+          Leia também · Artigos do Hub
+        </h2>
+        <ul className="space-y-3">
+          {ARTIGOS.map(a => (
+            <li key={a.slug}>
               <a
-                href={href}
+                href={`${window.location.pathname}?artigo=${a.slug}`}
                 onClick={e => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
                   e.preventDefault();
-                  onAbrir(destaque.slug);
+                  onAbrir(a.slug);
                 }}
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-amarelo-400 text-navy-900 font-semibold text-sm transition-[filter,scale] duration-150 hover:brightness-95 active:scale-96 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="group flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-2xl border border-gray-200 bg-white transition-colors duration-150 hover:border-azul-600 hover:bg-azul-50/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azul-600"
               >
-                Ler o artigo
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                <span className="sr-only">: {destaque.titulo}</span>
-              </a>
-            </div>
-            <div className="order-1 md:order-2 p-6 md:p-10 flex items-center justify-center bg-white/10 self-stretch">
-              <img
-                src={destaque.capa}
-                alt={destaque.capaAlt}
-                width={480}
-                height={272}
-                className="w-full max-w-[520px] h-auto drop-shadow-[0_18px_28px_rgba(1,34,112,0.5)]"
-              />
-            </div>
-          </article>
-
-          {outros.length > 0 && (
-            <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
-              {outros.map(a => (
-                <li key={a.slug} className="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-600 mb-1">{a.categoria}</p>
-                  <h3 className="font-bold text-navy-900 mb-3">{a.titulo}</h3>
-                  <a
-                    href={`${window.location.pathname}?artigo=${a.slug}`}
-                    onClick={e => {
-                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-                      e.preventDefault();
-                      onAbrir(a.slug);
-                    }}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-azul-600 hover:underline"
-                  >
+                <img
+                  src={a.capa}
+                  alt=""
+                  width={480}
+                  height={272}
+                  loading="lazy"
+                  className="w-24 sm:w-32 md:w-44 h-auto shrink-0"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs text-gray-600 mb-1">
+                    {a.categoria} · <time dateTime={a.dataISO}>{a.data}</time>
+                  </p>
+                  <h3 className="font-bold text-navy-900 leading-snug text-base md:text-lg text-balance">{a.titulo}</h3>
+                  <p className="mt-1.5 text-sm text-azul-600 font-medium inline-flex items-center gap-1.5">
                     Ler o artigo
-                    <span className="sr-only">: {a.titulo}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </motion.div>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
+                  </p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

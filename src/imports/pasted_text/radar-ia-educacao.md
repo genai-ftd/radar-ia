@@ -623,9 +623,13 @@ Como funciona
 - Dados e componentes ficam em `src/app/Artigos.tsx`: a lista `ARTIGOS`
   (slug, título, categoria, autoria, data, capa), a
   chamada `ChamadaArtigos` e a página `ArtigoPagina`.
-- A página inicial traz a seção em destaque "Artigos do Hub" (id
-  `artigos`, logo depois do Insight, visível na Leitura executiva), com
-  o artigo mais novo em cartão grande e os anteriores em cartões menores.
+- A página inicial traz a faixa "Leia também · Artigos do Hub" (id
+  `artigos`, depois das Oportunidades e antes do Arquivo, visível na
+  Leitura executiva), discreta: miniatura, título e "Ler o artigo". O
+  Radar não tem artigo novo a cada ciclo. Quando sair um lançamento do
+  Hub no ciclo, o artigo mais novo pode voltar a ganhar um cartão grande
+  logo depois do Insight (ver o histórico do commit da #15); sem
+  lançamento, ele fica na faixa discreta.
 - Cada artigo tem endereço próprio: `/?artigo=<slug>` (query string, e
   não hash, para não conflitar com o redirecionamento do login). O
   botão Voltar do navegador funciona e a página tem "Copiar link".

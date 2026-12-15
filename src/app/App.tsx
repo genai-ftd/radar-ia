@@ -45,7 +45,6 @@ type ModoLeitura = 'executiva' | 'completa';
 // `executiva: true` = permanece visível na Leitura executiva.
 const SECOES = [
   { id: 'insight', label: 'Insight', executiva: true },
-  { id: 'artigos', label: 'Artigos', executiva: true },
   { id: 'resumo', label: 'Resumo', executiva: true },
   { id: 'movimentos', label: 'Sinais', executiva: false },
   { id: 'ausencias', label: 'Ausências', executiva: false },
@@ -57,6 +56,7 @@ const SECOES = [
   { id: 'analise', label: 'Análise', executiva: false },
   { id: 'hype', label: 'Hype', executiva: false },
   { id: 'oportunidades', label: 'Oportunidades', executiva: true },
+  { id: 'artigos', label: 'Artigos', executiva: true },
   { id: 'edicoes', label: 'Arquivo', executiva: true },
 ];
 
@@ -4206,9 +4206,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* ── ARTIGOS DO HUB ── */}
-      <ChamadaArtigos onAbrir={abrirArtigo} />
-
       {/* ── RESUMO EXECUTIVO ── */}
       <section id="resumo" className="py-16 md:py-20 px-6 bg-white">
         <div className="max-w-6xl mx-auto">
@@ -5740,6 +5737,9 @@ export default function App() {
           </div>
         </section>
       )}
+
+      {/* ── ARTIGOS DO HUB (faixa discreta, antes do arquivo) ── */}
+      <ChamadaArtigos onAbrir={abrirArtigo} />
 
       {/* ── EDIÇÕES ANTERIORES ── */}
       <section id="edicoes" className="py-24 px-6 bg-white">
