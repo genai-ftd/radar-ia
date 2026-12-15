@@ -4095,14 +4095,14 @@ export default function App() {
                 variants={{ oculto: { opacity: 0, y: 16 }, visivel: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } } }}
                 className="text-[clamp(2rem,3.8vw,3.25rem)] text-white font-extrabold mb-7 leading-[1.08] tracking-[-0.025em] text-balance"
               >
-                A IA do aluno só entra onde quem decide pode desligar. <span className="text-amarelo-400">A compra, a Justiça e a regra pedem o mesmo controle.</span>
+                Pais processaram o Google e Nova York desligou a IA da Busca nas escolas. <span className="text-amarelo-400">A escola e a família querem decidir.</span>
               </motion.h1>
 
               <motion.p
                 variants={{ oculto: { opacity: 0, y: 16 }, visivel: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } } }}
                 className="text-base md:text-[17px] text-white/80 leading-[1.7]"
               >
-                Em 1º de dezembro, pais de oito estados processaram o Google nos EUA para tirar o Gemini dos produtos educacionais. Dois dias depois, Nova York disse que desligou por conta própria a IA da Busca nos aparelhos dos alunos e que o poder de compra alinha os fornecedores à política da rede. No Brasil, a regra do CNE já vale, e o MEC mostrou que 70% dos alunos do ensino médio usuários de internet usam IA generativa nas tarefas. <strong className="font-semibold text-white">Escola, família e regra pedem o mesmo controle sobre cada recurso</strong>.
+                Em 1º de dezembro, pais de oito estados processaram o Google nos EUA para tirar o Gemini dos produtos educacionais. Dois dias depois, Nova York disse que desligou por conta própria a IA da Busca nos aparelhos dos alunos e que o poder de compra faz os fornecedores se alinharem à política da rede. No Brasil, a regra do CNE já vale, e o MEC mostrou que 70% dos alunos do ensino médio que usam internet usam IA generativa nas tarefas. <strong className="font-semibold text-white">Quem vende IA para alunos vai ter de deixar a escola e a família decidirem, recurso por recurso</strong>.
               </motion.p>
             </motion.div>
           </div>
@@ -4119,7 +4119,7 @@ export default function App() {
                       <p className="text-xs font-bold text-green-700 uppercase tracking-wide">O que a evidência sustenta</p>
                     </div>
                     <p className="text-sm md:text-xs text-gray-700 leading-relaxed">
-                      A decisão de ligar a IA do aluno ficar com quem responde por ele: a escola, que em Nova York desligou a IA do Google por conta própria; a família, que foi à Justiça nos EUA; e a regra brasileira, que fixa por etapa o que pode ligar. A Microsoft já entrega à escola o botão de travar o aluno num agente de estudo.
+                      Quem responde pelo aluno decide se a IA entra: a escola de Nova York desligou a IA do Google, pais americanos foram à Justiça, e a regra brasileira define por etapa o que pode ser ligado. A Microsoft já deixa a escola travar o aluno num agente de estudo.
                     </p>
                   </div>
                   <div className="border-l-2 border-red-400 pl-4">
@@ -4128,13 +4128,13 @@ export default function App() {
                       <p className="text-xs font-bold text-red-700 uppercase tracking-wide">O que ela derruba</p>
                     </div>
                     <p className="text-sm md:text-xs text-gray-700 leading-relaxed">
-                      A ideia de que a IA entra pela atualização do fornecedor: o Google nega a Busca sem IA e enfrenta o processo e redes que bloqueiam por fora. E a ideia de que o uso do aluno espera a política: no ensino médio brasileiro ele já é de 70%, entre os alunos que usam internet.
+                      A ideia de que o fornecedor decide sozinho: o Google nega a Busca sem IA e enfrenta um processo e redes que bloqueiam por fora. E a ideia de que o aluno espera a política: no ensino médio brasileiro, 70% dos que usam internet já usam IA generativa nas tarefas.
                     </p>
                   </div>
                 </div>
                 <div className="mt-7 pt-6 border-t border-gray-100">
                   <p className="text-sm md:text-xs text-gray-800 leading-relaxed">
-                    <span className="font-bold text-azul-600">A conclusão:</span> o controle por recurso deixou de ser requisito técnico: virou condição de compra, motivo de processo e item de regra. O fornecedor que entregar <em>o interruptor por recurso, por etapa e por quem decide, com registro de quem decidiu</em> vende para a escola, para a rede e para a família.
+                    <span className="font-bold text-azul-600">A conclusão:</span> o fornecedor que deixar a escola ligar e desligar cada recurso, por etapa, e guardar o registro de quem decidiu terá mais chance de vender. Nova York já cobra esse controle na compra, pais americanos pedem na Justiça e a regra brasileira define o que pode ser ligado em cada etapa.
                   </p>
                 </div>
           </div>
@@ -4233,7 +4233,7 @@ export default function App() {
                 {
                   tag: "Novo acontecimento",
                   tagCor: "bg-azul-100 text-azul-700",
-                  conclusao: "Pais de oito estados processaram o Google para tirar o Gemini dos produtos educacionais, e a Busca amarrada à IA é um dos pontos em disputa",
+                  conclusao: "Pais de oito estados processaram o Google para tirar o Gemini dos produtos educacionais",
                   raciocinio: "A ação coletiva foi protocolada em 1º de dezembro na Justiça federal em Marshall, no Texas. Os pais não pedem indenização: pedem uma ordem para eliminar o Gemini dos produtos educacionais do Google. A empresa respondeu que vai analisar as alegações e que dá às escolas controle sobre a tecnologia na sala de aula. Segundo a Associated Press, parlamentares também pediram investigações.",
                   decisao: "Garantir que ligar cada recurso de IA do aluno seja decisão da escola, com espaço para a família, e que fique registrado quem decidiu e quando."
                 },
@@ -4323,7 +4323,7 @@ export default function App() {
                   data: "1–2 dez/2026",
                   consolida: "Ação coletiva em Marshall, no Texas · resposta do Google · pedido de investigação por parlamentares",
                   resumo: "Em 1º de dezembro, pais de oito estados protocolaram uma ação coletiva na Justiça federal em Marshall, no Texas, contra o Google. Eles não pedem dinheiro: pedem uma ordem para eliminar o Gemini dos produtos educacionais do Google. A ação afirma que mais de 150 milhões de alunos usam produtos Google nas escolas do mundo; segundo a Associated Press, Chromebooks estão em cerca de 80% das salas de aula dos EUA. O Google respondeu que vai analisar as alegações e que dá às escolas controle sobre o acesso à tecnologia. Segundo a Associated Press, parlamentares também pediram investigações. Pela cobertura da ação, como alternativa os pais querem o Gemini desligado por padrão e dependente de consentimento dos pais, a IA da Busca com interruptor para a escola e a Busca sem amarração à aceitação da IA.",
-                  impacto: "Na edição #14, o Google pôs a ativação nas mãos da escola; na #15, as grandes redes pediram controle por recurso. Agora a família entra como terceira parte, e o pedido é o mesmo: poder decidir e desligar. A ação ainda não foi julgada e pode não prosperar; o sinal é o que ela pede.",
+                  impacto: "Na edição #14, o Google pôs a ativação nas mãos da escola; na #15, as grandes redes pediram controle por recurso. Agora a família entra com o mesmo pedido: poder decidir e desligar. A ação ainda não foi julgada e pode não prosperar.",
                   professor: "Pode ser chamado a explicar por que um recurso de IA está ligado na turma.",
                   aluno: "Pode ter a IA ligada ou desligada conforme a decisão da escola e, se o pedido avançar, da família.",
                   gestor: "Passa a responder à família, além da rede, sobre cada recurso de IA que liga.",
@@ -4337,7 +4337,7 @@ export default function App() {
                   data: "3 dez/2026",
                   consolida: "Declaração do chanceler · bloqueio feito pela própria rede · poder de compra sobre fornecedores · outras redes que bloqueiam",
                   resumo: "Em 3 de dezembro, o chanceler das escolas de Nova York, Kamar Samuels, disse que a rede desligou os recursos de IA da Busca do Google nos aparelhos dos alunos, dentro e fora da rede da escola, sem que o Google tenha entregue um interruptor, e que avalia outros buscadores, sem prazo. O Google mantém que não há Busca sem IA e prometeu, para o ano novo, retirar a Busca das escolas que proibirem ferramentas de IA. Segundo um dirigente da rede, a cidade só aprova a compra de software de quem cumpre suas regras de dados e segurança, o que dá aos fornecedores incentivo econômico para se alinhar, e o Google foi chamado de exceção. Em Los Angeles, um filtro de terceiros bloqueia os resumos de IA; Chicago, o condado de Fairfax e Madison também bloquearam as ferramentas do Google.",
-                  impacto: "É a resposta prática à pergunta da edição #15: sem interruptor, a rede bloqueia por fora e usa a compra para alinhar o fornecedor. Quem vende para uma rede grande passa a ser avaliado pelo que consegue desligar. A própria cidade ainda não lançou o curso de letramento em IA que exige dos alunos do ensino médio, o que mostra que a política anda mais devagar que o bloqueio.",
+                  impacto: "Na edição #15, grandes redes americanas diziam que trocariam de fornecedor se não pudessem desligar a IA. Agora Nova York bloqueia por fora e usa a compra para pressionar o fornecedor. Quem vende para uma rede grande vai ser avaliado pelo que consegue desligar. A cidade ainda não lançou o curso de letramento em IA que exige dos alunos do ensino médio.",
                   professor: "Usa a Busca na turma com a IA desligada, sem depender de configuração própria.",
                   aluno: "Não vê os recursos de IA da Busca do Google nos aparelhos da escola.",
                   gestor: "Ganha alavanca de compra: pode exigir alinhamento com a política da rede como condição do contrato.",
@@ -4351,7 +4351,7 @@ export default function App() {
                   data: "23 nov/2026 · dentro da janela da #15, sem registro nela",
                   consolida: "Trava do Copilot em um agente de estudo · pré-seleção padrão nas redes de ensino básico · Bing sem resumo de IA para o aluno",
                   resumo: "Em 23 de novembro, a Microsoft lançou uma opção do centro de administração que faz do Study and Learn a única experiência de Copilot Chat dos alunos: eles deixam de usar o Copilot comum e outros agentes, e não podem dispensar o agente. A trava vale para os alunos que têm o Copilot Chat ligado (de 13 a 17 anos no ensino básico; menores de 13 não o usam), para toda a rede, sem escolha por grupo por enquanto; professores e funcionários mantêm o Copilot atual. Sem a trava, a pré-seleção do Study and Learn já vem ligada por padrão nas redes de ensino básico. No Edge e no Bing, o aluno não recebe resumo de IA por padrão, e a escola pode desligá-lo de vez com uma extensão. O agente vem incluído nas licenças Education A1, A3 e A5 e, segundo a Microsoft, pergunta antes de responder.",
-                  impacto: "Mostra o desenho do outro lado do problema do Google: o fornecedor entrega à escola o botão e o padrão que ela quer, em vez de pedir que aceite o pacote. Segundo a própria Microsoft, várias escolas seguravam o Copilot dos alunos de 13 a 17 anos por medo de o aluno pedir a resposta pronta, e a trava responde a esse receio.",
+                  impacto: "A Microsoft deu à escola o controle que o Google ainda não deu: a escola escolhe como o aluno usa a IA, em vez de aceitar o pacote fechado. Segundo a própria empresa, várias escolas seguravam o Copilot dos alunos de 13 a 17 anos por medo de o aluno pedir a resposta pronta, e a trava responde a esse receio.",
                   professor: "Tem o aluno estudando com um agente desenhado para perguntar antes de responder.",
                   aluno: "Perde o chat comum e outros agentes enquanto a trava estiver ligada.",
                   gestor: "Decide por toda a rede e ainda não por grupo de alunos.",
@@ -4365,7 +4365,7 @@ export default function App() {
                   data: "1 dez/2026",
                   consolida: "Balanço da Estratégia Nacional de Escolas Conectadas · pesquisa TIC Educação · Digital Learning Week Brasil",
                   resumo: "Na Digital Learning Week Brasil, realizada pelo MEC e pela Unesco no Rio de Janeiro, o MEC apresentou em 1º de dezembro que investiu mais de R$ 6 bilhões em conectividade entre 2023 e outubro de 2026, com mais de 110 mil escolas conectadas e mais de 27 milhões de estudantes alcançados. O percentual de escolas públicas conectadas para fins pedagógicos foi de 45,4% para 79,7%. O Cetic.br apresentou, com dados da pesquisa TIC Educação, que 37% dos alunos usuários de internet usam IA generativa nas atividades escolares: 15% nos anos iniciais do fundamental, 39% nos anos finais e 70% no ensino médio. O balanço cita a Resolução CNE/CP nº 1/2026 como o novo marco para a IA nas escolas.",
-                  impacto: "A infraestrutura deixou de ser o gargalo da escola pública, e o uso do aluno já passou da regra: a norma afasta a IA generativa dos anos iniciais, onde o uso é de 15%, e o ensino médio, onde ele é de 70%, é a etapa em que a mediação decide. Para o MEC, o desafio agora é de implementação, e não de incorporar o tema formalmente.",
+                  impacto: "A conexão avançou, e o uso pelos alunos já existe: 15% nos anos iniciais, onde a regra afasta a IA generativa, e 70% no ensino médio, onde a mediação do professor faz diferença. Para o MEC, o desafio agora é pôr a política em prática.",
                   professor: "Ensina turmas em que o uso já existe, sobretudo no ensino médio.",
                   aluno: "No ensino médio, sete em cada dez usuários de internet já usam IA generativa nas atividades escolares.",
                   gestor: "Encontra mais escolas conectadas e precisa de política para um uso que já acontece.",
@@ -4393,7 +4393,7 @@ export default function App() {
                   data: "4–11 dez/2026",
                   consolida: "Agenda Edu Intelligence · Classroom importa notas de sistemas de gestão · métricas de uso do Gemini Notebook para o administrador",
                   resumo: "Em 4 de dezembro, a Agenda Edu, que atende mais de 3,5 mil escolas e 4 milhões de usuários e pertence à Bemobi, lançou o Agenda Edu Intelligence: um canal financeiro e dois agentes de IA, um de atendimento às famílias e outro de gestão, que responde ao gestor sobre pagamentos e inadimplência e mostra os critérios da consulta. A empresa estima que a IA possa resolver até 40% dos principais atendimentos financeiros, avisa a família quando ela fala com uma IA, oferece atendimento humano e diz que não usa dados de alunos e famílias para treinar modelos. O gestor também consulta dados por conectores com o ChatGPT e o Claude. Na semana de 11 de dezembro, o Google acrescentou ao Classroom a importação automática de notas de sistemas de gestão escolar para a análise, por ora de dois sistemas parceiros, Infinite Campus e Skyward Qmlativ, e deu ao administrador métricas de uso do Gemini Notebook, por organização e por usuário.",
-                  impacto: "A IA passa do professor e do aluno para o gestor e a família, em tarefas de gestão com dados que a escola já tem. O desenho segue o que as outras frentes pedem: permissão definida pela escola, aviso de que é uma IA e saída para uma pessoa. E o Google dá ao administrador a visão de uso do Gemini, o que responde em parte à pergunta de quem decide: quem liga precisa ver o que foi usado.",
+                  impacto: "A IA chega ao gestor e à família, em tarefas de gestão com dados que a escola já tem. O desenho traz o que as outras frentes pedem: permissão definida pela escola, aviso de que é uma IA e saída para uma pessoa. O Google também mostra ao administrador quanto o Gemini é usado, e quem liga a IA precisa ver o que foi usado.",
                   professor: "Sem efeito direto, salvo pelas notas importadas para a análise do Classroom.",
                   aluno: "Sem efeito direto.",
                   gestor: "Ganha consulta por pergunta e visão de uso da IA na rede.",
@@ -4870,7 +4870,7 @@ export default function App() {
                 {
                   nome: "Microsoft",
                   altera: "Padrão de controle",
-                  nota: "Entrega à escola a trava dos alunos no agente de estudo Study and Learn, anunciada em 23 de novembro, e deixa desligar o resumo de IA do Bing por extensão. Mostra que o fornecedor pode entregar o interruptor sem perder o produto, e a escola passa a esperar o mesmo dos outros."
+                  nota: "Entrega à escola a trava dos alunos no agente de estudo Study and Learn, anunciada em 23 de novembro, e deixa desligar o resumo de IA do Bing por extensão. Mostra que o fornecedor pode dar esse controle sem perder o produto, e a escola passa a esperar o mesmo dos outros."
                 },
                 {
                   nome: "Reguladores no exterior",
@@ -5215,7 +5215,7 @@ export default function App() {
                 <div className="flex-1">
                   <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/70 mb-3">Consenso dos especialistas da quinzena</p>
                   <p className="text-lg md:text-xl font-semibold leading-snug text-pretty">
-                    O MEC, uma educadora e a maior rede escolar dos EUA concordam num ponto: <span className="text-amarelo-400">a IA do aluno só funciona com decisão humana, formação e condições reais de implementar</span>.
+                    O MEC, uma educadora e a maior rede escolar dos EUA concordam num ponto: <span className="text-amarelo-400">a IA do aluno depende de decisão humana, de formação e de condições para implementar</span>.
                   </p>
                 </div>
                 <img src={castitoExperts} alt="" width={440} height={414} className="w-32 sm:w-40 md:w-52 h-auto shrink-0 self-center sm:self-auto drop-shadow-[0_12px_24px_rgba(1,34,112,0.45)]" />
@@ -5351,7 +5351,7 @@ export default function App() {
                 <div>
                   <p className="font-bold text-gray-900 mb-1">A mudança de lado desta edição</p>
                   <p className="text-sm md:text-xs text-gray-600 leading-relaxed">
-                    <strong>O interruptor por recurso</strong> deixou de ser diferencial e virou exigência. Nova York desliga por fora a IA do fornecedor que não entrega o controle e usa a compra para alinhar os outros, a Microsoft já entrega a trava ao aluno, e os pais americanos pedem na Justiça o Gemini fora dos produtos educacionais ou desligado por padrão. O que diferencia agora é entregar o interruptor com valor padrão, escolha por etapa e registro de quem decidiu.
+                    <strong>Poder desligar cada recurso</strong> deixou de ser diferencial e virou exigência. Nova York desliga por fora a IA do fornecedor que não dá o controle e usa a compra para pressionar os outros, a Microsoft já deixa a escola travar o aluno, e os pais americanos pedem na Justiça o Gemini fora dos produtos educacionais ou desligado por padrão. O que diferencia agora é deixar a escola escolher por etapa, com um padrão claro, e guardar o registro de quem decidiu.
                   </p>
                 </div>
               </div>
@@ -5446,7 +5446,7 @@ export default function App() {
                 <div className="space-y-5">
                   {[
 
-                    { titulo: "O processo coletivo contra o Gemini tira a IA das escolas", desc: "A ação não foi julgada e pede a eliminação do Gemini dos produtos educacionais ou, como alternativa, ele desligado por padrão com consentimento dos pais. O Google diz que vai analisar. O sinal é o pedido, e não um resultado." },
+                    { titulo: "O processo coletivo contra o Gemini tira a IA das escolas", desc: "A ação não foi julgada e pede a eliminação do Gemini dos produtos educacionais ou, como alternativa, ele desligado por padrão com consentimento dos pais. O Google diz que vai analisar." },
                     { titulo: "O modelo que ouve e vê muda a sala de aula", desc: "Os resultados são da própria OpenAI, a página do lançamento não trata de uso escolar, e a resolução do CNE veda a inferência de emoções de estudantes." },
                     { titulo: "A IA resolve 40% do atendimento financeiro", desc: "É estimativa da empresa, de um produto lançado há poucos dias e sem dado de uso." },
                     { titulo: "A conectividade garante o uso pedagógico da IA", desc: "O MEC mostra a conectividade subindo de 45,4% para 79,7%, mas diz que ela só vira oportunidade com intencionalidade pedagógica, currículo e formação, e que o desafio agora é de implementação." },
@@ -5518,7 +5518,7 @@ export default function App() {
                 <p className="font-bold text-gray-900">O padrão desta quinzena</p>
               </div>
               <p className="text-gray-700 leading-relaxed md:columns-2 md:gap-10">
-                A disputa pelo controle da IA do aluno mudou de lugar. Na #14, o Google pôs a ativação nas mãos da escola; na #15, a regra brasileira e as grandes redes mostraram que ela quer decidir recurso por recurso. Nesta edição, o pedido chegou à Justiça, com os pais, e ao orçamento, com Nova York, que desliga por fora o que o fornecedor não entrega e compra só de quem se alinha. A Microsoft respondeu com o desenho oposto, o botão de travar o aluno num agente de estudo. No Brasil, o MEC mostrou uma escola pública cada vez mais conectada e um ensino médio em que a IA já é rotina, sob uma regra que ainda precisa virar prática. O que une os movimentos é a mesma pergunta: quem pode ligar, desligar e provar que decidiu.
+                A disputa pelo controle da IA do aluno mudou de lugar. Na #14, o Google pôs a ativação nas mãos da escola; na #15, a regra brasileira e as grandes redes mostraram que a escola quer decidir recurso por recurso. Agora o pedido chegou à Justiça, com os pais, e ao orçamento, com Nova York, que desliga por fora o que o fornecedor não entrega e usa a compra para pressionar os outros. A Microsoft fez o oposto do Google e deixou a escola travar o aluno num agente de estudo. No Brasil, o MEC mostrou escolas públicas mais conectadas e um ensino médio em que a IA já é rotina, sob uma regra que ainda precisa virar prática.
               </p>
             </div>
           </motion.div>
