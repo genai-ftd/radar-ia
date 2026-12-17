@@ -37,14 +37,18 @@ import radarIconeClaro from '../imports/radar-icone-claro.png';
 import hubLogo from '../imports/hub-logo.png';
 import hubLogoClaro from '../imports/hub-logo-claro.png';
 import castitoExperts from '../imports/castito-experts.webp';
-import { ARTIGOS, ArtigoPagina, ChamadaArtigos, slugDoArtigoNaUrl } from './Artigos';
+import { ARTIGO_EM_DESTAQUE, ARTIGOS, ArtigoPagina, ChamadaArtigos, slugDoArtigoNaUrl } from './Artigos';
 
 type ModoLeitura = 'executiva' | 'completa';
 
 // Fonte única de verdade das seções da edição.
 // `executiva: true` = permanece visível na Leitura executiva.
+// A seção Artigos fica logo depois do Insight (cartão grande) ou antes do Arquivo (faixa),
+// conforme ARTIGO_EM_DESTAQUE em Artigos.tsx.
+const SECAO_ARTIGOS = { id: 'artigos', label: 'Artigos', executiva: true };
 const SECOES = [
   { id: 'insight', label: 'Insight', executiva: true },
+  ...(ARTIGO_EM_DESTAQUE ? [SECAO_ARTIGOS] : []),
   { id: 'resumo', label: 'Resumo', executiva: true },
   { id: 'movimentos', label: 'Sinais', executiva: false },
   { id: 'ausencias', label: 'Ausências', executiva: false },
@@ -56,7 +60,7 @@ const SECOES = [
   { id: 'analise', label: 'Análise', executiva: false },
   { id: 'hype', label: 'Hype', executiva: false },
   { id: 'oportunidades', label: 'Oportunidades', executiva: true },
-  { id: 'artigos', label: 'Artigos', executiva: true },
+  ...(ARTIGO_EM_DESTAQUE ? [] : [SECAO_ARTIGOS]),
   { id: 'edicoes', label: 'Arquivo', executiva: true },
 ];
 
@@ -4206,6 +4210,9 @@ export default function App() {
         </div>
       </section>
 
+      {/* ── ARTIGOS DO HUB (cartão em destaque, depois do Insight) ── */}
+      {ARTIGO_EM_DESTAQUE && <ChamadaArtigos variante="destaque" onAbrir={abrirArtigo} />}
+
       {/* ── RESUMO EXECUTIVO ── */}
       <section id="resumo" className="py-16 md:py-20 px-6 bg-white">
         <div className="max-w-6xl mx-auto">
@@ -5739,7 +5746,7 @@ export default function App() {
       )}
 
       {/* ── ARTIGOS DO HUB (faixa discreta, antes do arquivo) ── */}
-      <ChamadaArtigos onAbrir={abrirArtigo} />
+      {!ARTIGO_EM_DESTAQUE && <ChamadaArtigos variante="faixa" onAbrir={abrirArtigo} />}
 
       {/* ── EDIÇÕES ANTERIORES ── */}
       <section id="edicoes" className="py-24 px-6 bg-white">

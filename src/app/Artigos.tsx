@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Calendar, Check, Link2, Pause, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, Check, Link2, Newspaper, Pause, Play } from 'lucide-react';
 import radarIcone from '../imports/radar-icone.png';
 import hubLogoClaro from '../imports/hub-logo-claro.png';
 import capaCalendario from '../imports/artigos/calendario-capa.webp';
@@ -14,12 +14,22 @@ import diaPoster from '../imports/artigos/calendario-dia-poster.webp';
 import mesMp4 from '../imports/artigos/calendario-mes.mp4';
 import mesWebm from '../imports/artigos/calendario-mes.webm';
 import mesPoster from '../imports/artigos/calendario-mes-poster.webp';
+import lancamentoMp4 from '../imports/artigos/calendario-lancamento.mp4';
+import lancamentoWebm from '../imports/artigos/calendario-lancamento.webm';
+import lancamentoPoster from '../imports/artigos/calendario-lancamento-poster.webp';
 
 // ── Artigos do Hub ──
 // Área de artigos do Hub de IA, Produto e Experiência: lançamentos e
 // experimentos contados por quem fez. É independente das edições do Radar.
 // Cada artigo tem um endereço próprio (?artigo=slug) e uma chamada em
 // destaque na página principal. O mais recente vai primeiro na lista.
+
+/**
+ * `true`: o artigo mais novo aparece em cartão grande logo depois do Insight.
+ * `false`: ele vira a faixa discreta "Leia também", antes do Arquivo.
+ * Regra: sem lançamento novo do Hub no ciclo, voltar para `false`.
+ */
+export const ARTIGO_EM_DESTAQUE = true;
 
 export type Artigo = {
   slug: string;
@@ -35,6 +45,8 @@ export type Artigo = {
   /** Vídeo do topo da página do artigo (a `capa` é só a da chamada). */
   videoTopo: { mp4: string; webm: string };
   posterTopo: string;
+  /** Vídeo de lançamento, com som: toca só quando a pessoa aperta o play. */
+  videoLancamento?: { mp4: string; webm: string; poster: string; duracao: string; descricao: string };
 };
 
 export const ARTIGOS: Artigo[] = [
@@ -42,7 +54,7 @@ export const ARTIGOS: Artigo[] = [
     slug: 'calendario-ftd-com-voce',
     titulo: 'Calendário do FTD com Você: personalização, dados e IA a serviço do professor',
     resumo:
-      'Em cerca de 40 dias, o Hub de IA colocou no ar uma ferramenta para o professor da rede pública organizar o ano letivo de 2027. Começou como demanda urgente do marketing e virou uma entrega personalizada com dados e IA.',
+      'Em cerca de 40 dias, o Hub de IA colocou no ar uma ferramenta para o professor da rede pública organizar o ano letivo de 2027. O que já estava no planejamento foi antecipado com o marketing e virou uma entrega personalizada com dados e IA.',
     categoria: 'Lançamento',
     autor: 'Gabriela Gonçalves Pimenta',
     area: 'Content Designer, Hub de IA',
@@ -51,6 +63,14 @@ export const ARTIGOS: Artigo[] = [
     capa: capaCalendario,
     videoTopo: { mp4: topoMp4, webm: topoWebm },
     posterTopo: topoCalendarioPoster,
+    videoLancamento: {
+      mp4: lancamentoMp4,
+      webm: lancamentoWebm,
+      poster: lancamentoPoster,
+      duracao: '46 segundos',
+      descricao:
+        'Vídeo de lançamento do Calendário do FTD com Você, de 46 segundos, com som. Mostra um professor num domingo à noite com a rotina espalhada em papéis e recados, e depois o calendário reunindo feriados do estado, datas temáticas e compromissos no mesmo lugar, o tema da atividade já preenchido, o ajuste antes de gerar e o calendário aparecendo no Google Agenda do celular. Termina com o endereço ftdcomvoce.com.br.',
+    },
     capaAlt:
       'Tela do Calendário do FTD com Você na visão Mês de novembro de 2026, com feriados, datas temáticas e lembretes em cores diferentes.',
   },
@@ -86,7 +106,110 @@ function MetaDoArtigo({ artigo, claro = false }: { artigo: Artigo; claro?: boole
   );
 }
 
-export function ChamadaArtigos({ onAbrir }: { onAbrir: (slug: string) => void }) {
+export function ChamadaArtigos({ onAbrir, variante }: { onAbrir: (slug: string) => void; variante: 'destaque' | 'faixa' }) {
+  return variante === 'destaque' ? <DestaqueArtigo onAbrir={onAbrir} /> : <FaixaArtigos onAbrir={onAbrir} />;
+}
+
+// Cartão grande, logo depois do Insight: o artigo mais novo do Hub. Quando há vídeo
+// de lançamento, ele ocupa o lugar da imagem de capa e toca só com o play.
+function DestaqueArtigo({ onAbrir }: { onAbrir: (slug: string) => void }) {
+  const [destaque, ...outros] = ARTIGOS;
+  if (!destaque) return null;
+  const href = `${window.location.pathname}?artigo=${destaque.slug}`;
+  const video = destaque.videoLancamento;
+
+  return (
+    <section id="artigos" aria-labelledby="artigos-titulo" className="py-16 md:py-20 px-6 bg-white">
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="inline-flex items-center gap-2 mb-4">
+            <Newspaper className="w-4 h-4 text-azul-600" aria-hidden="true" />
+            <span className="text-xs font-bold uppercase tracking-[0.14em] text-azul-600">Artigos do Hub</span>
+          </div>
+          <h2 id="artigos-titulo" className="text-3xl md:text-4xl text-navy-900 font-bold mb-4 tracking-tight text-balance">
+            O que o Hub está construindo
+          </h2>
+          <p className="text-gray-600 mb-10 text-base max-w-3xl text-pretty">
+            Lançamentos e experimentos do Hub de IA, contados por quem fez.
+          </p>
+
+          <article className="bg-gradient-to-br from-azul-600 to-navy-900 rounded-3xl text-white overflow-hidden grid md:grid-cols-[1fr_1.1fr] items-center">
+            <div className="p-7 md:p-12 order-2 md:order-1">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amarelo-400 mb-4">
+                Novo · {destaque.categoria}
+              </p>
+              <h3 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight mb-4 text-balance">{destaque.titulo}</h3>
+              <p className="text-base md:text-sm text-white/85 leading-relaxed mb-6 text-pretty">{destaque.resumo}</p>
+              <div className="mb-7">
+                <MetaDoArtigo artigo={destaque} claro />
+              </div>
+              <a
+                href={href}
+                onClick={e => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onAbrir(destaque.slug);
+                }}
+                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-amarelo-400 text-navy-900 font-semibold text-sm transition-[filter,scale] duration-150 hover:brightness-95 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Ler o artigo
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <span className="sr-only">: {destaque.titulo}</span>
+              </a>
+            </div>
+            <div className="order-1 md:order-2 p-5 md:p-8 flex flex-col items-center justify-center bg-white/10 self-stretch">
+              {video ? (
+                <>
+                  <VideoComControles video={video} className="shadow-[0_18px_40px_-12px_rgba(1,34,112,0.7)]" />
+                  <p className="mt-3 text-xs text-white/80 text-center">Assista ao vídeo de lançamento ({video.duracao}, com som)</p>
+                </>
+              ) : (
+                <img
+                  src={destaque.capa}
+                  alt={destaque.capaAlt}
+                  width={480}
+                  height={272}
+                  className="w-full max-w-[520px] h-auto drop-shadow-[0_18px_28px_rgba(1,34,112,0.5)]"
+                />
+              )}
+            </div>
+          </article>
+
+          {outros.length > 0 && (
+            <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+              {outros.map(a => (
+                <li key={a.slug} className="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-600 mb-1">{a.categoria}</p>
+                  <h3 className="font-bold text-navy-900 mb-3">{a.titulo}</h3>
+                  <a
+                    href={`${window.location.pathname}?artigo=${a.slug}`}
+                    onClick={e => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                      e.preventDefault();
+                      onAbrir(a.slug);
+                    }}
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-azul-600 hover:underline"
+                  >
+                    Ler o artigo
+                    <span className="sr-only">: {a.titulo}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+// Faixa discreta "Leia também": o Radar não tem artigo novo a cada ciclo.
+function FaixaArtigos({ onAbrir }: { onAbrir: (slug: string) => void }) {
   if (ARTIGOS.length === 0) return null;
 
   // Faixa discreta de "leia também": o Radar não tem artigo novo a cada ciclo.
@@ -160,6 +283,28 @@ function Figura({ children, legenda }: { children: ReactNode; legenda: string })
       {children}
       <figcaption className="mt-3 text-sm text-gray-600 text-center max-w-[60ch] mx-auto text-pretty">{legenda}</figcaption>
     </figure>
+  );
+}
+
+type VideoLancamento = NonNullable<Artigo['videoLancamento']>;
+
+// Vídeo com som: nunca toca sozinho. Fica com o poster até a pessoa apertar o play
+// e só baixa o arquivo nesse momento.
+function VideoComControles({ video, className = '' }: { video: VideoLancamento; className?: string }) {
+  return (
+    <video
+      controls
+      preload="none"
+      playsInline
+      poster={video.poster}
+      width={1280}
+      height={720}
+      aria-label={video.descricao}
+      className={`w-full h-auto rounded-lg bg-black ${className}`}
+    >
+      <source src={video.mp4} type="video/mp4" />
+      <source src={video.webm} type="video/webm" />
+    </video>
   );
 }
 
@@ -248,13 +393,13 @@ const RESUMO: [string, string][] = [
   ['O que é', 'Um calendário com feriados e datas temáticas do estado do professor, lembretes pessoais e atalhos para criar atividades e planos de aula.'],
   ['O diferencial', 'Cards com dicas pedagógicas geradas por IA para cada data temática e formulários que já chegam preenchidos.'],
   ['Conectado', 'Integração com o Google Agenda, já que boa parte das redes públicas usa o e-mail profissional do Google.'],
-  ['Feito em time', 'Marketing, o parceiro de tecnologia BeSolution e todo o squad do Hub de IA, do produto aos testes.'],
+  ['Feito em time', 'Marketing, o parceiro de tecnologia BeSolution e todo o Hub de IA, do produto aos testes.'],
   ['Pronto para evoluir', 'A entrega já nasceu com dados de uso sendo coletados.'],
 ];
 
 const QUEM_FEZ: [string, string][] = [
   ['Marketing', 'A demanda, os cartazes com QR Code para as escolas e o alinhamento com a campanha.'],
-  ['BeSolution', 'Desenvolvimento junto ao squad.'],
+  ['BeSolution', 'Desenvolvimento junto ao Hub de IA.'],
   ['Produto (PM)', 'Visão de escala da entrega, alinhamentos de negócio e priorização.'],
   ['UX/UI Design', 'Fluxos, telas e comportamentos do calendário, dos cards e da integração com o Google Agenda.'],
   ['Content Design', 'Vocabulário, mensagens, estruturas de texto para a IA e as primeiras diretrizes de escrita do FTD com Você.'],
@@ -356,9 +501,17 @@ export function ArtigoPagina({ artigo, onBack }: { artigo: Artigo; onBack: () =>
             <div className="max-w-[44rem] mx-auto">
               <P>
                 Em cerca de 40 dias, o Hub de IA colocou no ar o <B>Calendário do FTD com Você</B>, uma ferramenta para o professor da
-                rede pública organizar o ano letivo de 2027. O que começou como uma demanda urgente do marketing virou uma entrega que
-                usa dados, conteúdo e inteligência artificial para personalizar a experiência de cada professor.
+                rede pública organizar o ano letivo de 2027. O que já estava no planejamento e foi antecipado com o marketing virou uma
+                entrega que usa dados, conteúdo e inteligência artificial para personalizar a experiência de cada professor.
               </P>
+
+              {artigo.videoLancamento && (
+                <Figura
+                  legenda={`Vídeo de lançamento do Calendário do FTD com Você (${artigo.videoLancamento.duracao}, com som). Toca só quando você aperta o play.`}
+                >
+                  <VideoComControles video={artigo.videoLancamento} />
+                </Figura>
+              )}
 
               <dl className="my-10 border-t border-gray-200">
                 {RESUMO.map(([rotulo, texto]) => (
@@ -371,9 +524,10 @@ export function ArtigoPagina({ artigo, onBack }: { artigo: Artigo; onBack: () =>
 
               <H2>O ponto de partida</H2>
               <P>
-                A demanda chegou do marketing como uma urgência: oferecer ao professor da rede pública um calendário para o início do
-                ano letivo, dentro do FTD com Você. O marketing produziu cartazes para as escolas com um QR Code que leva o professor
-                direto para a plataforma.
+                O calendário já estava no nosso planejamento. Quando o marketing trouxe a demanda de oferecer ao professor da rede
+                pública um calendário para o início do ano letivo, dentro do FTD com Você, antecipamos a entrega e seguimos uma
+                estratégia mais personalizada. O marketing produziu cartazes para as escolas com um QR Code que leva o professor direto
+                para a plataforma.
               </P>
               <P>
                 O objetivo ia além da organização. O calendário deveria fortalecer o uso dos materiais FTD e agregar valor a eles. E

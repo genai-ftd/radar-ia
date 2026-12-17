@@ -623,13 +623,18 @@ Como funciona
 - Dados e componentes ficam em `src/app/Artigos.tsx`: a lista `ARTIGOS`
   (slug, título, categoria, autoria, data, capa), a
   chamada `ChamadaArtigos` e a página `ArtigoPagina`.
-- A página inicial traz a faixa "Leia também · Artigos do Hub" (id
-  `artigos`, depois das Oportunidades e antes do Arquivo, visível na
-  Leitura executiva), discreta: miniatura, título e "Ler o artigo". O
-  Radar não tem artigo novo a cada ciclo. Quando sair um lançamento do
-  Hub no ciclo, o artigo mais novo pode voltar a ganhar um cartão grande
-  logo depois do Insight (ver o histórico do commit da #15); sem
-  lançamento, ele fica na faixa discreta.
+- A posição do artigo na página inicial é controlada por uma chave só:
+  `ARTIGO_EM_DESTAQUE` em `src/app/Artigos.tsx`. Com `true`, o artigo
+  mais novo aparece em cartão grande logo depois do Insight; com `false`,
+  vira a faixa discreta "Leia também · Artigos do Hub", antes do
+  Arquivo. Em ambos os casos a seção `artigos` fica no menu e visível
+  na Leitura executiva (o menu acompanha a posição). Regra: o Radar não
+  tem artigo novo a cada ciclo. Com lançamento do Hub no ciclo, `true`;
+  no ciclo seguinte, sem lançamento novo, `false`.
+- Vídeo com som (ex.: vídeo de lançamento) nunca toca sozinho: entra
+  com controles, poster e `preload="none"`, em MP4 e WebM de 1280 px, e
+  tem descrição do que mostra. Pode ir no cartão em destaque e dentro do
+  artigo. Se o áudio tiver locução, o vídeo precisa de legenda.
 - Cada artigo tem endereço próprio: `/?artigo=<slug>` (query string, e
   não hash, para não conflitar com o redirecionamento do login). O
   botão Voltar do navegador funciona e a página tem "Copiar link".
