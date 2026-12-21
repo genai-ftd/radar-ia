@@ -39,6 +39,7 @@ import hubLogo from '../imports/hub-logo.png';
 import hubLogoClaro from '../imports/hub-logo-claro.png';
 import castitoExperts from '../imports/castito-experts.webp';
 import castitoNatal from '../imports/castito-natal.webp';
+import heroNatal from '../imports/radar-natal-hero.webp';
 import { ARTIGO_EM_DESTAQUE, ARTIGOS, ArtigoPagina, ChamadaArtigos, slugDoArtigoNaUrl } from './Artigos';
 
 type ModoLeitura = 'executiva' | 'completa';
@@ -4108,12 +4109,25 @@ export default function App() {
       <section id="insight" className="relative pt-[97px] md:pt-[101px] bg-white">
         {/* Faixa navy com as formas orgânicas da identidade do Hub */}
         <div className="relative overflow-hidden bg-navy-900 text-white">
-          {NATAL && <NeveNatal />}
+          {NATAL && (
+            <>
+              <img
+                src={heroNatal}
+                alt=""
+                width={1920}
+                height={640}
+                className="pointer-events-none absolute inset-x-0 bottom-28 md:bottom-32 w-full h-64 md:h-auto object-cover object-[80%_center] md:object-center"
+                style={{ WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 24%, #000 86%, transparent 100%)', maskImage: 'linear-gradient(to bottom, transparent 0%, #000 24%, #000 86%, transparent 100%)' }}
+              />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-900/70 via-transparent to-transparent md:bg-gradient-to-r md:from-navy-900/95 md:via-navy-900/75 md:via-[48%] md:to-transparent md:to-[76%]" />
+              <NeveNatal />
+            </>
+          )}
           <svg
             aria-hidden="true"
             viewBox="0 0 400 600"
             preserveAspectRatio="xMaxYMid slice"
-            className="pointer-events-none absolute inset-y-0 right-0 h-full w-full md:w-[40vw] opacity-25 md:opacity-100"
+            className={`pointer-events-none absolute inset-y-0 right-0 h-full w-full md:w-[40vw] opacity-25 md:opacity-100${NATAL ? ' hidden' : ''}`}
           >
             <path d="M400 0H118c-40 92 32 172 132 192 80 16 120 60 150 90z" className="fill-azul-600" />
             <path d="M400 330c-100-10-160 50-190 120-30 70-90 120-170 150h360z" className="fill-lilas-500" />
@@ -4125,10 +4139,7 @@ export default function App() {
             </g>
           </svg>
 
-          <div className="relative max-w-6xl mx-auto px-6 pt-14 md:pt-24 pb-44 md:pb-52">
-            {NATAL && (
-              <img src={castitoNatal} alt="" width={720} height={692} className="hidden md:block absolute right-6 lg:right-14 top-16 lg:top-20 w-52 lg:w-80 h-auto drop-shadow-[0_14px_28px_rgba(1,34,112,0.5)]" />
-            )}
+          <div className={`relative max-w-6xl mx-auto px-6 pt-14 md:pt-24 ${NATAL ? 'pb-[25rem]' : 'pb-44'} md:pb-52`}>
             <motion.div
               initial="oculto"
               animate="visivel"

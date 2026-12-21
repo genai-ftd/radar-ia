@@ -32,8 +32,9 @@ consenso dos especialistas, sem ícone de cérebro ao lado e sem espelhar
 novos mascotes.
 Exceção natalina (só a #16): a edição ganhou visual de Natal, com a versão
 do Castito de chapéu de Papai Noel (castito-natal.webp, derivada do
-castito-experts.webp, sem mascote novo) no box de consenso e no hero
-desktop, além de neve no hero, luzinhas presas ao cabeçalho fixo e o
+castito-experts.webp, sem mascote novo) no box de consenso; o hero ganhou
+uma ilustração de fundo com o Castito no trenó (radar-natal-hero.webp),
+além de neve no hero, luzinhas presas ao cabeçalho fixo e o
 rótulo "Edição de Natal" no lugar de "Insight da quinzena". Tudo fica atrás da constante NATAL em App.tsx e do bloco
 "Radar natalino" em theme.css; para as próximas edições, NATAL = false e o
 Castito volta a aparecer só no box de consenso, com castito-experts.webp.
