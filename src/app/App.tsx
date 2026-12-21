@@ -3727,9 +3727,8 @@ const FLOCOS_NATAL = Array.from({ length: 26 }, (_, i) => ({
 }));
 const LUZES_NATAL = ['#E11D48', '#FACC15', '#22C55E', '#93C5FD'];
 
-function DecorNatal() {
+function NeveNatal() {
   return (
-    <>
       <div aria-hidden="true" className="natal-flocos pointer-events-none absolute inset-0 overflow-hidden">
         {FLOCOS_NATAL.map((f, i) => (
           <span
@@ -3738,16 +3737,21 @@ function DecorNatal() {
           />
         ))}
       </div>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 flex h-7 overflow-hidden">
+  );
+}
+
+// Fiada de luzinhas presa na borda de baixo do cabeçalho fixo: acompanha a rolagem.
+function LuzesNatal() {
+  return (
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-full flex h-7 overflow-hidden">
         {Array.from({ length: 26 }, (_, i) => (
           <svg key={i} viewBox="0 0 40 28" preserveAspectRatio="none" className="h-7 min-w-0 flex-1">
-            <path d="M0 3 Q20 15 40 3" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1.2" />
-            <rect x="18" y="11" width="4" height="4" rx="1" fill="rgba(255,255,255,0.45)" />
+            <path d="M0 3 Q20 15 40 3" fill="none" stroke="#7C8DB5" strokeOpacity="0.8" strokeWidth="1.2" />
+            <rect x="18" y="11" width="4" height="4" rx="1" fill="#5B6B93" />
             <circle className="natal-luz" style={{ ['--atraso' as string]: `${-(i % 5) * 0.6}s` }} cx="20" cy="19" r="4.2" fill={LUZES_NATAL[i % LUZES_NATAL.length]} />
           </svg>
         ))}
       </div>
-    </>
   );
 }
 
@@ -4097,16 +4101,14 @@ export default function App() {
           </nav>
 
         </div>
-        {NATAL && (
-          <div aria-hidden="true" className="absolute inset-x-0 -bottom-[3px] h-[3px]" style={{ background: 'repeating-linear-gradient(135deg, #D7263D 0 10px, #ffffff 10px 20px)' }} />
-        )}
+        {NATAL && <LuzesNatal />}
       </header>
 
       {/* ── INSIGHT DA QUINZENA ── */}
       <section id="insight" className="relative pt-[97px] md:pt-[101px] bg-white">
         {/* Faixa navy com as formas orgânicas da identidade do Hub */}
         <div className="relative overflow-hidden bg-navy-900 text-white">
-          {NATAL && <DecorNatal />}
+          {NATAL && <NeveNatal />}
           <svg
             aria-hidden="true"
             viewBox="0 0 400 600"
@@ -4137,14 +4139,10 @@ export default function App() {
                 variants={{ oculto: { opacity: 0, y: 16 }, visivel: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } } }}
                 className="flex items-center gap-2.5 mb-6"
               >
-                <Sparkles className="w-4 h-4 text-amarelo-400" strokeWidth={2} />
-                <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-white/75">Insight da quinzena</span>
-                {NATAL && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white">
-                    <Snowflake className="w-3 h-3 text-azul-300" strokeWidth={2.2} aria-hidden="true" />
-                    Edição de Natal
-                  </span>
-                )}
+                {NATAL
+                  ? <Snowflake className="w-4 h-4 text-amarelo-400" strokeWidth={2} aria-hidden="true" />
+                  : <Sparkles className="w-4 h-4 text-amarelo-400" strokeWidth={2} />}
+                <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-white/75">{NATAL ? 'Edição de Natal' : 'Insight da quinzena'}</span>
               </motion.div>
 
               <motion.h1
