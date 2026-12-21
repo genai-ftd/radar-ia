@@ -4127,7 +4127,7 @@ export default function App() {
 
           <div className="relative max-w-6xl mx-auto px-6 pt-14 md:pt-24 pb-44 md:pb-52">
             {NATAL && (
-              <img src={castitoNatal} alt="" width={440} height={484} className="hidden md:block absolute right-6 lg:right-14 top-20 lg:top-24 w-48 lg:w-64 h-auto drop-shadow-[0_14px_28px_rgba(1,34,112,0.5)]" />
+              <img src={castitoNatal} alt="" width={720} height={692} className="hidden md:block absolute right-6 lg:right-14 top-16 lg:top-20 w-52 lg:w-80 h-auto drop-shadow-[0_14px_28px_rgba(1,34,112,0.5)]" />
             )}
             <motion.div
               initial="oculto"
@@ -5296,7 +5296,7 @@ export default function App() {
                     O MEC, uma educadora e a maior rede escolar dos EUA concordam num ponto: <span className="text-amarelo-400">a IA do aluno depende de decisão humana, de formação e de condições para implementar</span>.
                   </p>
                 </div>
-                <img src={NATAL ? castitoNatal : castitoExperts} alt="" width={440} height={NATAL ? 484 : 414} className="w-32 sm:w-40 md:w-52 h-auto shrink-0 self-center sm:self-auto drop-shadow-[0_12px_24px_rgba(1,34,112,0.45)]" />
+                <img src={NATAL ? castitoNatal : castitoExperts} alt="" width={NATAL ? 720 : 440} height={NATAL ? 692 : 414} className="w-32 sm:w-40 md:w-52 h-auto shrink-0 self-center sm:self-auto drop-shadow-[0_12px_24px_rgba(1,34,112,0.45)]" />
               </div>
 
               <div className="grid md:grid-cols-3 gap-5">
