@@ -30,6 +30,13 @@ edições arquivadas. O Castito, mascote do Hub (castito-experts.webp), aparece 
 consenso dos especialistas, sem ícone de cérebro ao lado e sem espelhar
 (a imagem tem o logo do Hub). Substituiu a Lia a partir da #14. Não criar
 novos mascotes.
+Exceção natalina (só a #16): a edição ganhou visual de Natal, com a versão
+do Castito de chapéu de Papai Noel (castito-natal.webp, derivada do
+castito-experts.webp, sem mascote novo) no box de consenso e no hero
+desktop, além de neve, luzinhas, faixa de bengala no header e selo "Edição
+de Natal". Tudo fica atrás da constante NATAL em App.tsx e do bloco
+"Radar natalino" em theme.css; para as próximas edições, NATAL = false e o
+Castito volta a aparecer só no box de consenso, com castito-experts.webp.
 
 GRADE BENTO (a partir da #14): seções de vários cards com conteúdo variável
 (Resumo, Sinais, Recorrentes, Radar de funcionalidades, Benchmarks e
@@ -897,6 +904,19 @@ REVISÃO CRÍTICA ANTES DE PUBLICAR
 - Fontes e datas foram verificadas?
 
 REGISTRO DE PROCESSO
+- #16 (Natal) · A edição ainda não tinha sido divulgada, então a janela foi
+  estendida de 1–15 para 1–21 de dezembro, sem edição nova. A varredura de
+  16 a 21 de dezembro achou um fato que muda a tese: em 16/12 o Google
+  anunciou, depois de um acordo com a FTC, a Busca sem AI Overviews, AI Mode
+  e Lens para escolas e para contas de crianças (lido no blog do Google;
+  acordo de US$ 1 bilhão e ordem para menores de 13 anos conferidos no The
+  74). A ausência "o Google não ofereceu Busca sem IA" deixou de valer e foi
+  trocada por "sem data"; o Google virou o primeiro sinal, e o processo e o
+  bloqueio de Nova York passaram a contexto. Sem novidade localizada de
+  MEC/CNE, concorrentes diretos e PNLD entre 16 e 21/12; os textos
+  dessas ausências passaram a dizer 21 de dezembro. O Microsoft "Understanding
+  AI for Schools" (11/12) e o aviso da Anthropic (21/12) só apareceram por
+  busca e não entraram.
 - #16 · A varredura de 1 a 15 de dezembro foi feita por busca e as
   fontes dos fatos centrais foram lidas na origem (MEC, AP via
   Education Week, Chalkbeat, Microsoft, OpenAI, Educador21, blog do

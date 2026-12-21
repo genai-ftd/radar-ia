@@ -259,3 +259,31 @@
     line-height: 1.5;
   }
 }
+
+/* ── Radar natalino (edição #16) ─────────────────────────────────────────
+   Detalhes de Natal da edição viva. Para remover o visual de Natal, apague
+   este bloco e o componente <DecorNatal /> e a constante NATAL em App.tsx. */
+.natal-flocos > span {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: #fff;
+  opacity: 0.55;
+  transform: translateY(var(--y, 0));
+}
+.natal-luz { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .natal-flocos > span {
+    transform: translate3d(0, -24px, 0);
+    animation: natal-neve var(--dur, 14s) linear var(--atraso, 0s) infinite;
+  }
+  .natal-luz { animation: natal-luz 2.8s ease-in-out var(--atraso, 0s) infinite; }
+}
+@keyframes natal-neve {
+  from { transform: translate3d(0, -24px, 0); }
+  to   { transform: translate3d(var(--dx, 18px), 760px, 0); }
+}
+@keyframes natal-luz {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
